@@ -1,0 +1,90 @@
+import { Star } from "lucide-react";
+
+const REVIEWS = [
+  {
+    id: "01",
+    quote:
+      "The dealer quoted me $1,850 for brakes and rotors. Elite did the same job with OEM parts for about half, and walked me through the worn pads before anything was ordered.",
+    name: "Dana R.",
+    vehicle: "2019 GLC 300",
+  },
+  {
+    id: "02",
+    quote:
+      "Third Mercedes I have brought here. They tell me what can wait and what cannot, which no dealership has ever done for me. Straight answers, no upsell.",
+    name: "Peter L.",
+    vehicle: "2022 E 450",
+  },
+  {
+    id: "03",
+    quote:
+      "Called about an intermittent check engine light and got a straight answer from the owner that afternoon. Booked the next morning, loaner was waiting when I arrived.",
+    name: "Alexis M.",
+    vehicle: "2018 C 300",
+  },
+  {
+    id: "04",
+    quote:
+      "Service B done properly and stamped in the book, so my factory warranty stayed intact. Half of what the dealer wanted, and the car drives better than when I bought it.",
+    name: "Ron K.",
+    vehicle: "2021 GLE 350",
+  },
+];
+
+export default function Testimonials() {
+  return (
+    <section id="reviews" className="scroll-mt-24 border-b border-white/10 py-16 lg:py-24">
+      <div className="elite-container">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-[46ch]">
+            <span className="eyebrow">Service Log · Owner Reviews</span>
+            <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
+              Dealership work. Half the invoice. You talk to the owner.
+            </h2>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="flex gap-0.5" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              <span className="text-white">5.0</span> average across 46 Google reviews
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-10 grid gap-3 md:grid-cols-2">
+          {REVIEWS.map((review) => (
+            <figure
+              key={review.id}
+              className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] p-6"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-white/25"
+              >
+                {review.id}
+              </span>
+              <blockquote className="text-[14.5px] leading-relaxed text-white/85">
+                “{review.quote}”
+              </blockquote>
+              <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 font-mono text-[11px] text-primary"
+                >
+                  {review.name.charAt(0)}
+                </span>
+                <span className="text-xs">
+                  <span className="block font-medium text-white">{review.name}</span>
+                  <span className="block text-muted-foreground">{review.vehicle}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

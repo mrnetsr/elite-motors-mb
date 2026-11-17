@@ -1,0 +1,269 @@
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { cn } from "@/lib/utils";
+import { STEPS } from "./booking/options";
+import StepModel from "./booking/StepModel";
+import StepService from "./booking/StepService";
+import StepSchedule from "./booking/StepSchedule";
+import StepContact from "./booking/StepContact";
+import RequestSummary from "./booking/RequestSummary";
+
+const EMPTY_FORM = {
+  model: "",
+  service: "",
+  date: "",
+  time: "",
+  loaner: false,
+  name: "",
+  email: "",
+  phone: "",
+  notes: "",
+};
+
+function isStepValid(step, form) {
+  if (step === 0) return Boolean(form.model);
+  if (step === 1) return Boolean(form.service);
+  if (step === 2) return Boolean(form.date && form.time);
+  return (
+    form.name.trim().length > 1 &&
+    /^\S+@\S+\.\S+$/.test(form.email.trim()) &&
+    form.phone.replace(/\D/g, "").length >= 10
+  );
+}
+
+export default function Booking({ presetService, presetToken }) {
+  const [step, setStep] = useState(0);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const [minDate, setMinDate] = useState("");
+
+  useEffect(() => {
+    const today = new Date();
+    const offset = today.getTimezoneOffset();
+    setMinDate(new Date(today.getTime() - offset * 60000).toISOString().slice(0, 10));
+  }, []);
+
+  useEffect(() => {
+    if (!presetService) return;
+    setForm((prev) => ({ ...prev, service: presetService }));
+    setSubmitted(false);
+    setError("");
+    setStep(0);
+  }, [presetService, presetToken]);
+
+  const update = (patch) => setForm((prev) => ({ ...prev, ...patch }));
+
+  const handleNext = () => {
+    if (!isStepValid(step, form)) {
+      setError(
+        step === 3
+          ? "Add your name, a valid email and a 10-digit phone number so we can reach you."
+          : "Pick an option above to continue."
+      );
+      return;
+    }
+    setError("");
+    setStep((prev) => Math.min(prev + 1, STEPS.length - 1));
+  };
+
+  const handleSubmit = async () => {
+    if (!isStepValid(3, form)) {
+      setError("Add your name, a valid email and a 10-digit phone number so we can reach you.");
+      return;
+    }
+    setSubmitting(true);
+    setError("");
+    try {
+      await base44.entities.ServiceRequest.create({
+        customer_name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        model: form.model,
+        service: form.service,
+        preferred_date: form.date,
+        preferred_time: form.time,
+        loaner_requested: form.loaner,
+        notes: form.notes.trim(),
+        status: "new",
+      });
+      setSubmitted(true);
+    } catch {
+      setError("That request did not go through. Please call us at (949) 768-7058.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const reset = () => {
+    setForm(EMPTY_FORM);
+    setStep(0);
+    setSubmitted(false);
+    setError("");
+  };
+
+  return (
+    <section
+      id="booking"
+      className="relative scroll-mt-20 overflow-hidden border-b border-white/10 py-16 lg:py-24"
+    >
+      <span id="estimate" aria-hidden="true" className="block scroll-mt-20" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(70% 90% at 78% 0%, rgba(96,146,186,0.14) 0%, rgba(96,146,186,0.04) 40%, rgba(18,18,18,0) 72%)",
+        }}
+      />
+      <div className="elite-container relative">
+        <div className="max-w-[54ch]">
+          <span className="eyebrow">Instant Estimate</span>
+          <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
+            Your estimate and drop-off slot, in four steps.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            Tell us the car and the service. A service writer or the owner comes back with a
+            written estimate and confirms your appointment, usually the same business day.
+          </p>
+        </div>
+
+        <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025]">
+          {submitted ? (
+            <div className="p-7 sm:p-10">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-primary/[0.12]">
+                <Check className="h-5 w-5 text-primary" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-heading text-2xl font-semibold tracking-tight text-white">
+                Request received{form.name ? `, ${form.name.split(" ")[0]}` : ""}.
+              </h3>
+              <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground">
+                We have your {form.model} and the {form.service} request for{" "}
+                {form.date || "your preferred date"}
+                {form.time ? `, ${form.time}` : ""}. Expect a call or email within one business
+                day to confirm pricing and drop-off.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href="tel:+19497687058"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[hsl(var(--accent))] px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#e2262e]"
+                >
+                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                  Call the shop
+                </a>
+                <button
+                  type="button"
+                  onClick={reset}
+                  className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white/[0.08]"
+                >
+                  Send another request
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="grid lg:grid-cols-[1.45fr_0.55fr]">
+              <div className="p-6 sm:p-9">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                  {STEPS.map((label, index) => {
+                    const done = index < step;
+                    const active = index === step;
+                    return (
+                      <div key={label} className="flex items-center gap-2">
+                        <span
+                          className={cn(
+                            "flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[10px]",
+                            active && "border-primary/70 bg-primary/[0.14] text-white",
+                            done && "border-primary/50 bg-primary/[0.1] text-primary",
+                            !active && !done && "border-white/15 text-white/35"
+                          )}
+                        >
+                          {done ? <Check className="h-3 w-3" aria-hidden="true" /> : index + 1}
+                        </span>
+                        <span
+                          className={cn(
+                            "font-mono text-[10px] uppercase tracking-[0.16em]",
+                            active ? "text-white" : "text-white/40"
+                          )}
+                        >
+                          {label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-6 h-px w-full bg-white/10">
+                  <div
+                    className="h-px bg-primary/70 transition-all duration-500 ease-out"
+                    style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
+                  />
+                </div>
+
+                <div className="mt-7 min-h-[290px]">
+                  {step === 0 && (
+                    <StepModel value={form.model} onChange={(model) => update({ model })} />
+                  )}
+                  {step === 1 && (
+                    <StepService value={form.service} onChange={(service) => update({ service })} />
+                  )}
+                  {step === 2 && <StepSchedule form={form} update={update} minDate={minDate} />}
+                  {step === 3 && <StepContact form={form} update={update} />}
+                </div>
+
+                {error && (
+                  <p role="alert" className="mt-4 text-[12.5px] text-[#ff8b8f]">
+                    {error}
+                  </p>
+                )}
+
+                <div className="mt-7 flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setError("");
+                      setStep((prev) => Math.max(prev - 1, 0));
+                    }}
+                    disabled={step === 0}
+                    className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white/60 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-0"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    Back
+                  </button>
+
+                  {step < STEPS.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={handleNext}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[hsl(var(--background))] transition-colors hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      Continue
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleSubmit}
+                      disabled={submitting}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[hsl(var(--accent))] px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#e2262e] disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      {submitting ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      ) : null}
+                      {submitting ? "Sending" : "Send my request"}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="border-t border-white/10 lg:border-l lg:border-t-0">
+                <RequestSummary form={form} />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

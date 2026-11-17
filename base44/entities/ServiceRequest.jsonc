@@ -1,0 +1,95 @@
+{
+  "name": "ServiceRequest",
+  "type": "object",
+  "properties": {
+    "customer_name": {
+      "type": "string",
+      "description": "Name of the person requesting service"
+    },
+    "email": {
+      "type": "string",
+      "description": "Contact email for the estimate"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Best callback number"
+    },
+    "model": {
+      "type": "string",
+      "description": "Mercedes-Benz model (C-Class, E-Class, GLE, etc.)"
+    },
+    "service": {
+      "type": "string",
+      "description": "Service requested from the menu or described by the customer"
+    },
+    "preferred_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Requested drop-off date"
+    },
+    "preferred_time": {
+      "type": "string",
+      "description": "Requested drop-off window"
+    },
+    "loaner_requested": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether a loaner car was requested"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Anything else the shop should know"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "scheduled",
+        "completed",
+        "cancelled"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "new",
+      "description": "Where the request stands"
+    }
+  },
+  "required": [
+    "customer_name",
+    "email",
+    "phone",
+    "model",
+    "service"
+  ],
+  "rls": {
+    "create": {},
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
