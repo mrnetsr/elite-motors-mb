@@ -13,14 +13,14 @@ export default function ChoiceGrid({ options, value, onChange, className }) {
             onClick={() => onChange(item.label)}
             aria-pressed={selected}
             className={cn(
-              "rounded-lg border px-3.5 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+              "rounded-lg border px-3.5 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               selected
-                ? "border-primary/70 bg-primary/[0.14] text-white"
-                : "border-white/10 bg-white/[0.02] text-white/75 hover:border-white/25 hover:text-white"
+                ? "border-primary bg-primary/[0.08] text-foreground"
+                : "border-border bg-card text-foreground/80 hover:border-primary/50 hover:text-foreground"
             )}
           >
             <span className="block text-[13px] font-medium">{item.label}</span>
-            {item.sub && <span className="mt-0.5 block text-[11px] text-white/45">{item.sub}</span>}
+            {item.sub && <span className="mt-0.5 block text-[11px] text-muted-foreground">{item.sub}</span>}
           </button>
         );
       })}

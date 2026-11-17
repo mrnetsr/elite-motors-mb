@@ -33,12 +33,12 @@ const REVIEWS = [
 
 export default function Testimonials() {
   return (
-    <section id="reviews" className="scroll-mt-24 border-b border-white/10 py-16 lg:py-24">
+    <section id="reviews" className="scroll-mt-24 border-b border-border py-16 lg:py-24">
       <div className="elite-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[46ch]">
             <span className="eyebrow">Service Log · Owner Reviews</span>
-            <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
+            <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
               Dealership work. Half the invoice. You talk to the owner.
             </h2>
           </div>
@@ -49,7 +49,8 @@ export default function Testimonials() {
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-white">5.0</span> average across 46 Google reviews
+              <span className="font-medium text-foreground">5.0</span> average across 46 Google
+              reviews
             </p>
           </div>
         </div>
@@ -58,26 +59,26 @@ export default function Testimonials() {
           {REVIEWS.map((review) => (
             <figure
               key={review.id}
-              className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-white/[0.025] p-6"
+              className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary/50 p-6"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-white/25"
+                className="pointer-events-none absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-primary/50"
               >
                 {review.id}
               </span>
-              <blockquote className="text-[14.5px] leading-relaxed text-white/85">
+              <blockquote className="text-[14.5px] leading-relaxed text-foreground/85">
                 “{review.quote}”
               </blockquote>
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+              <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-4">
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 font-mono text-[11px] text-primary"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card font-mono text-[11px] text-primary"
                 >
                   {review.name.charAt(0)}
                 </span>
                 <span className="text-xs">
-                  <span className="block font-medium text-white">{review.name}</span>
+                  <span className="block font-medium text-foreground">{review.name}</span>
                   <span className="block text-muted-foreground">{review.vehicle}</span>
                 </span>
               </figcaption>

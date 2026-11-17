@@ -107,7 +107,7 @@ export default function Booking({ presetService, presetToken }) {
   return (
     <section
       id="booking"
-      className="relative scroll-mt-20 overflow-hidden border-b border-white/10 py-16 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden border-b border-border bg-secondary py-16 lg:py-24"
     >
       <span id="estimate" aria-hidden="true" className="block scroll-mt-20" />
       <div
@@ -115,13 +115,13 @@ export default function Booking({ presetService, presetToken }) {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(70% 90% at 78% 0%, rgba(96,146,186,0.14) 0%, rgba(96,146,186,0.04) 40%, rgba(18,18,18,0) 72%)",
+            "radial-gradient(70% 90% at 82% 0%, rgba(37,99,235,0.10) 0%, rgba(37,99,235,0.03) 42%, rgba(255,255,255,0) 72%)",
         }}
       />
       <div className="elite-container relative">
         <div className="max-w-[54ch]">
           <span className="eyebrow">Instant Estimate</span>
-          <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
+          <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
             Your estimate and drop-off slot, in four steps.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
@@ -130,13 +130,13 @@ export default function Booking({ presetService, presetToken }) {
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025]">
+        <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           {submitted ? (
             <div className="p-7 sm:p-10">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-primary/[0.12]">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/30 bg-primary/10">
                 <Check className="h-5 w-5 text-primary" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 font-heading text-2xl font-semibold tracking-tight text-white">
+              <h3 className="mt-5 font-heading text-2xl font-semibold tracking-tight text-foreground">
                 Request received{form.name ? `, ${form.name.split(" ")[0]}` : ""}.
               </h3>
               <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground">
@@ -148,7 +148,7 @@ export default function Booking({ presetService, presetToken }) {
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="tel:+19497687058"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[hsl(var(--accent))] px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#e2262e]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90"
                 >
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   Call the shop
@@ -156,7 +156,7 @@ export default function Booking({ presetService, presetToken }) {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white/[0.08]"
+                  className="inline-flex items-center justify-center rounded-full border border-border px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-primary hover:text-primary"
                 >
                   Send another request
                 </button>
@@ -174,9 +174,9 @@ export default function Booking({ presetService, presetToken }) {
                         <span
                           className={cn(
                             "flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[10px]",
-                            active && "border-primary/70 bg-primary/[0.14] text-white",
-                            done && "border-primary/50 bg-primary/[0.1] text-primary",
-                            !active && !done && "border-white/15 text-white/35"
+                            active && "border-primary bg-primary/10 text-primary",
+                            done && "border-primary/40 bg-primary/[0.06] text-primary",
+                            !active && !done && "border-border text-muted-foreground"
                           )}
                         >
                           {done ? <Check className="h-3 w-3" aria-hidden="true" /> : index + 1}
@@ -184,7 +184,7 @@ export default function Booking({ presetService, presetToken }) {
                         <span
                           className={cn(
                             "font-mono text-[10px] uppercase tracking-[0.16em]",
-                            active ? "text-white" : "text-white/40"
+                            active ? "text-foreground" : "text-muted-foreground"
                           )}
                         >
                           {label}
@@ -194,9 +194,9 @@ export default function Booking({ presetService, presetToken }) {
                   })}
                 </div>
 
-                <div className="mt-6 h-px w-full bg-white/10">
+                <div className="mt-6 h-px w-full bg-border">
                   <div
-                    className="h-px bg-primary/70 transition-all duration-500 ease-out"
+                    className="h-px bg-primary transition-all duration-500 ease-out"
                     style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
                   />
                 </div>
@@ -213,12 +213,12 @@ export default function Booking({ presetService, presetToken }) {
                 </div>
 
                 {error && (
-                  <p role="alert" className="mt-4 text-[12.5px] text-[#ff8b8f]">
+                  <p role="alert" className="mt-4 text-[12.5px] text-destructive">
                     {error}
                   </p>
                 )}
 
-                <div className="mt-7 flex flex-col-reverse gap-3 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-7 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="button"
                     onClick={() => {
@@ -226,7 +226,7 @@ export default function Booking({ presetService, presetToken }) {
                       setStep((prev) => Math.max(prev - 1, 0));
                     }}
                     disabled={step === 0}
-                    className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white/60 transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-0"
+                    className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-0"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                     Back
@@ -236,7 +236,7 @@ export default function Booking({ presetService, presetToken }) {
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[hsl(var(--background))] transition-colors hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       Continue
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -246,7 +246,7 @@ export default function Booking({ presetService, presetToken }) {
                       type="button"
                       onClick={handleSubmit}
                       disabled={submitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[hsl(var(--accent))] px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#e2262e] disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       {submitting ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -257,7 +257,7 @@ export default function Booking({ presetService, presetToken }) {
                 </div>
               </div>
 
-              <div className="border-t border-white/10 lg:border-l lg:border-t-0">
+              <div className="border-t border-border lg:border-l lg:border-t-0">
                 <RequestSummary form={form} />
               </div>
             </div>

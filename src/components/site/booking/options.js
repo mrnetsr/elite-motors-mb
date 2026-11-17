@@ -33,4 +33,4 @@ export const TIME_SLOTS = [
 export const STEPS = ["Model", "Service", "Drop-off", "Contact"];
 
 export const inputClass =
-  "w-full rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-white/35 focus:outline-none focus:ring-1 focus:ring-white/25";
+  "w-full rounded-lg border border-border bg-card px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30";

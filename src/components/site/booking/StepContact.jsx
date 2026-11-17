@@ -3,7 +3,7 @@ import { inputClass } from "./options";
 export default function StepContact({ form, update }) {
   return (
     <div>
-      <h3 className="font-heading text-lg font-semibold tracking-tight text-white">
+      <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
         Where should we send the estimate?
       </h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">

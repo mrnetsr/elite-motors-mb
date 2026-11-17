@@ -6,7 +6,7 @@ export default function StepService({ value, onChange }) {
 
   return (
     <div>
-      <h3 className="font-heading text-lg font-semibold tracking-tight text-white">
+      <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
         What do you need done?
       </h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">

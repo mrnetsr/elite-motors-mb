@@ -18,7 +18,7 @@ export const Route = createRootRoute({
         content:
           "Elite Motors Inc. is an independent Mercedes-Benz specialist in Mission Viejo, CA. Factory-level diagnostics, Service A/B, brakes, A/C and engine work at half dealership pricing.",
       },
-      { name: "theme-color", content: "#121212" },
+      { name: "theme-color", content: "#ffffff" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

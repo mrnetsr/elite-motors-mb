@@ -4,7 +4,7 @@ import { MODELS } from "./options";
 export default function StepModel({ value, onChange }) {
   return (
     <div>
-      <h3 className="font-heading text-lg font-semibold tracking-tight text-white">
+      <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
         Which Mercedes are we working on?
       </h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">

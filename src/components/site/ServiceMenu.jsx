@@ -126,12 +126,12 @@ export default function ServiceMenu({ onRequestQuote }) {
   const activeTab = TABS.find((tab) => tab.id === active) ?? TABS[0];
 
   return (
-    <section id="services" className="scroll-mt-24 border-b border-white/10 py-16 lg:py-24">
+    <section id="services" className="scroll-mt-24 border-b border-border py-16 lg:py-24">
       <div className="elite-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[52ch]">
             <span className="eyebrow">Service Menu</span>
-            <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
+            <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
               Everything a Mercedes needs, quoted before we start.
             </h2>
           </div>
@@ -158,10 +158,10 @@ export default function ServiceMenu({ onRequestQuote }) {
                 aria-controls={`panel-${id}`}
                 onClick={() => setActive(id)}
                 className={cn(
-                  "inline-flex flex-none items-center gap-2 rounded-full border px-4 py-2.5 text-[12.5px] font-medium tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                  "inline-flex flex-none items-center gap-2 rounded-full border px-4 py-2.5 text-[12.5px] font-medium tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                   selected
-                    ? "border-white/25 bg-white/[0.09] text-white"
-                    : "border-white/10 text-white/60 hover:border-white/25 hover:text-white"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border text-muted-foreground hover:border-primary/50 hover:text-primary"
                 )}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,19 +177,21 @@ export default function ServiceMenu({ onRequestQuote }) {
           aria-labelledby={`tab-${activeTab.id}`}
           className="mt-7"
         >
-          <p className="max-w-[70ch] text-sm leading-relaxed text-white/60">{activeTab.intro}</p>
+          <p className="max-w-[70ch] text-sm leading-relaxed text-muted-foreground">
+            {activeTab.intro}
+          </p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {activeTab.items.map((item) => (
               <article
                 key={item.name}
-                className="group flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-white/25 hover:bg-white/[0.045]"
+                className="group flex flex-col justify-between rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/50 hover:shadow-sm"
               >
                 <div>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                     {item.meta}
                   </p>
-                  <h3 className="mt-2.5 font-heading text-[15px] font-semibold tracking-tight text-white">
+                  <h3 className="mt-2.5 font-heading text-[15px] font-semibold tracking-tight text-foreground">
                     {item.name}
                   </h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
@@ -199,7 +201,7 @@ export default function ServiceMenu({ onRequestQuote }) {
                 <button
                   type="button"
                   onClick={() => onRequestQuote?.(item.name)}
-                  className="mt-5 inline-flex items-center gap-1.5 self-start text-[11.5px] font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="mt-5 inline-flex items-center gap-1.5 self-start text-[11.5px] font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   Request Quote
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

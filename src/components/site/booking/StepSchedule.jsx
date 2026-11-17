@@ -4,7 +4,7 @@ import { TIME_SLOTS, inputClass } from "./options";
 export default function StepSchedule({ form, update, minDate }) {
   return (
     <div>
-      <h3 className="font-heading text-lg font-semibold tracking-tight text-white">
+      <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
         When would you like to drop it off?
       </h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
@@ -22,7 +22,7 @@ export default function StepSchedule({ form, update, minDate }) {
           min={minDate}
           value={form.date}
           onChange={(event) => update({ date: event.target.value })}
-          className={`${inputClass} mt-2 max-w-xs [color-scheme:dark]`}
+          className={`${inputClass} mt-2 max-w-xs`}
         />
       </div>
 
@@ -36,15 +36,15 @@ export default function StepSchedule({ form, update, minDate }) {
         />
       </div>
 
-      <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-lg border border-white/10 bg-white/[0.02] p-3.5 transition-colors hover:border-white/20">
+      <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-primary/50">
         <input
           type="checkbox"
           checked={form.loaner}
           onChange={(event) => update({ loaner: event.target.checked })}
-          className="mt-0.5 h-4 w-4 accent-[hsl(var(--accent))]"
+          className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary))]"
         />
         <span>
-          <span className="block text-[13px] font-medium text-white">
+          <span className="block text-[13px] font-medium text-foreground">
             Request a free loaner car
           </span>
           <span className="mt-0.5 block text-[12px] leading-relaxed text-muted-foreground">

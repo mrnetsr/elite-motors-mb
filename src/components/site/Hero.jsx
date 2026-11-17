@@ -12,7 +12,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(75% 95% at 22% 30%, rgba(96,146,186,0.20) 0%, rgba(96,146,186,0.07) 38%, rgba(18,18,18,0) 70%)",
+            "radial-gradient(70% 90% at 18% 20%, rgba(37,99,235,0.10) 0%, rgba(37,99,235,0.03) 42%, rgba(255,255,255,0) 72%)",
         }}
       />
       <div className="elite-container relative py-12 lg:py-20">
@@ -22,10 +22,10 @@ export default function Hero() {
             <div>
               <div className="flex flex-wrap items-center gap-3">
                 <span className="eyebrow">Mercedes-Benz Specialist</span>
-                <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+                <span aria-hidden="true" className="h-3 w-px bg-border" />
                 <span className="eyebrow">Mission Viejo · California</span>
               </div>
-              <h1 className="mt-6 max-w-[19ch] font-heading text-[clamp(2.3rem,4.9vw,4.15rem)] font-semibold leading-[0.99] tracking-[-0.035em] text-white">
+              <h1 className="mt-6 max-w-[19ch] font-heading text-[clamp(2.3rem,4.9vw,4.15rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground">
                 The Dealer Alternative for Mercedes-Benz in South Orange County
                 <span className="text-primary"> — Without the Dealer Pricing.</span>
               </h1>
@@ -41,14 +41,14 @@ export default function Hero() {
               <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#booking"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[hsl(var(--accent))] px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#e2262e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
                 >
                   Book Service Appointment
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#estimate"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-white/45 px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-white hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-white"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-border px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
                 >
                   Get a Free Estimate
                   <svg
@@ -65,21 +65,21 @@ export default function Hero() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/55">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <Star className="h-3.5 w-3.5 fill-primary text-primary" aria-hidden="true" />
-                  <span className="text-white/80">5.0</span> from 46 Google reviews
+                  <span className="font-medium text-foreground">5.0</span> from 46 Google reviews
                 </span>
-                <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 sm:block" />
+                <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
                 <span>Factory warranty approved</span>
-                <span aria-hidden="true" className="hidden h-3 w-px bg-white/20 sm:block" />
+                <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
                 <span>Free loaner cars</span>
               </div>
             </div>
           </div>
 
           {/* photo */}
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#04101f] lg:aspect-[602/628]">
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-secondary shadow-sm lg:aspect-[602/628]">
             <Image
               src={HERO_IMAGE}
               alt="Mercedes-Benz AMG being serviced in the Elite Motors shop under cool studio lighting"
