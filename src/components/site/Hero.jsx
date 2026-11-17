@@ -1,8 +1,5 @@
 import { ArrowRight, Star } from "lucide-react";
-import { Image } from "@/components/ui/image";
-
-const HERO_IMAGE =
-  "https://media.base44.com/images/public/6afb995f762d71e4f1d5cfa4/1cf051182_generated_b5c3c1d3.png";
+import HeroSlideshow from "@/components/site/HeroSlideshow";
 
 export default function Hero() {
   return (
@@ -78,15 +75,8 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* photo */}
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-secondary shadow-sm lg:aspect-[602/628]">
-            <Image
-              src={HERO_IMAGE}
-              alt="Mercedes-Benz AMG being serviced in the Elite Motors shop under cool studio lighting"
-              fittingType="fill"
-              className="h-full w-full"
-            />
-          </figure>
+          {/* photos */}
+          <HeroSlideshow />
         </div>
       </div>
     </section>
