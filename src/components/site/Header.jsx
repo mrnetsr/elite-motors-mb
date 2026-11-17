@@ -24,7 +24,7 @@ export default function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 w-full bg-background transition-shadow duration-300",
-        scrolled ? "border-b border-border shadow-sm" : "border-b border-border/70"
+        scrolled ? "border-b-2 border-royal shadow-sm" : "border-b-2 border-royal"
       )}
     >
       <div className="elite-container flex h-16 items-center justify-between gap-6 lg:h-20">
