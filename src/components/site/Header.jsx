@@ -27,7 +27,7 @@ export default function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b-2 border-royal bg-royal transition-shadow duration-300",
+        "site-header sticky top-0 z-50 w-full transition-shadow duration-300",
         scrolled && "shadow-sm"
       )}
     >
@@ -63,7 +63,7 @@ export default function Header() {
           </a>
           <a
             href="#booking"
-            className="hidden rounded-full bg-background px-5 py-2.5 text-[13px] font-semibold tracking-wide text-royal transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex"
+            className="hidden rounded-full bg-background px-5 py-2.5 text-[13px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex"
           >
             Book Service
           </a>
@@ -81,7 +81,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-primary-foreground/20 bg-royal lg:hidden">
+        <div id="mobile-nav" className="site-header border-t border-primary-foreground/20 lg:hidden">
           <nav className="elite-container flex flex-col py-4" aria-label="Mobile">
             {NAV.map((item) => (
               <a
@@ -102,7 +102,7 @@ export default function Header() {
             <a
               href="#booking"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-background px-5 py-3 text-sm font-semibold text-royal"
+              className="mt-2 inline-flex items-center justify-center rounded-full bg-background px-5 py-3 text-sm font-semibold text-primary"
             >
               Book Service Appointment
             </a>
