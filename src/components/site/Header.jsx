@@ -31,13 +31,13 @@ export default function Header() {
         scrolled && "shadow-sm"
       )}
     >
-      <div className="elite-container flex h-16 items-center justify-between gap-6 lg:h-20">
+      <div className="elite-container flex h-20 items-center justify-between gap-6 lg:h-24">
         <a href="#top" className="flex flex-none items-center">
           <Image
             src={LOGO}
             alt="Elite Motors Inc."
             fittingType="fit"
-            className="h-9 w-auto mix-blend-screen lg:h-11"
+            className="h-11 w-auto mix-blend-screen lg:h-14"
           />
         </a>
 
@@ -46,7 +46,7 @@ export default function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-[13px] font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground"
+              className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground lg:text-[15px]"
             >
               {item.label}
             </a>
@@ -56,14 +56,14 @@ export default function Header() {
         <div className="flex items-center gap-2 sm:gap-4">
           <a
             href="tel:+19497687058"
-            className="hidden items-center gap-2 font-mono text-xs tracking-wide text-primary-foreground/80 transition-colors hover:text-primary-foreground sm:flex"
+            className="hidden items-center gap-2 font-mono text-[13px] tracking-wide text-primary-foreground/80 transition-colors hover:text-primary-foreground sm:flex lg:text-sm"
           >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+            <Phone className="h-4 w-4" aria-hidden="true" />
             (949) 768-7058
           </a>
           <a
             href="#booking"
-            className="hidden rounded-full bg-background px-5 py-2.5 text-[13px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex"
+            className="hidden rounded-full bg-background px-6 py-3 text-sm font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-7 lg:text-[15px]"
           >
             Book Service
           </a>
