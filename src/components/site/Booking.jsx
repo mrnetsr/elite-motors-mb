@@ -8,6 +8,7 @@ import StepService from "./booking/StepService";
 import StepSchedule from "./booking/StepSchedule";
 import StepContact from "./booking/StepContact";
 import RequestSummary from "./booking/RequestSummary";
+import ShopPhotos from "@/components/site/ShopPhotos";
 
 const EMPTY_FORM = {
   model: "",
@@ -119,6 +120,7 @@ export default function Booking({ presetService, presetToken }) {
         }}
       />
       <div className="elite-container relative">
+        <ShopPhotos />
         <div className="max-w-[54ch]">
           <span className="eyebrow">Instant Estimate</span>
           <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">

@@ -1,5 +1,8 @@
 import { ArrowRight, Star } from "lucide-react";
-import HeroSlideshow from "@/components/site/HeroSlideshow";
+import { Image } from "@/components/ui/image";
+
+const HERO_IMAGE =
+  "https://base44.app/api/apps/6afb995f762d71e4f1d5cfa4/files/mp/public/6afb995f762d71e4f1d5cfa4/255335cf7_elite-motors-workshop.png";
 
 export default function Hero() {
   return (
@@ -75,8 +78,15 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* photos */}
-          <HeroSlideshow />
+          {/* photo */}
+          <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-secondary shadow-sm lg:aspect-[602/628]">
+            <Image
+              src={HERO_IMAGE}
+              alt="Two Elite Motors technicians running diagnostics on a white Mercedes-Benz C-Class in the service bay"
+              fittingType="fill"
+              className="h-full w-full"
+            />
+          </figure>
         </div>
       </div>
     </section>
