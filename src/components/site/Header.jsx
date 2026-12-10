@@ -9,7 +9,6 @@ const LOGO =
 const NAV = [
   { label: "Services", href: "#services" },
   { label: "Why Elite", href: "#reviews" },
-  { label: "Reviews", href: "#reviews" },
   { label: "Visit", href: "#visit" },
 ];
 
