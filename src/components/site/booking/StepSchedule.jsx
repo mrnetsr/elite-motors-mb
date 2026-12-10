@@ -1,7 +1,17 @@
 import ChoiceGrid from "./ChoiceGrid";
-import { TIME_SLOTS, inputClass } from "./options";
+import DatePicker from "./DatePicker";
+import { TIME_SLOTS } from "./options";
+import { isPast, isWeekend } from "./dates";
 
 export default function StepSchedule({ form, update, minDate }) {
+  const dateMessage = !form.date
+    ? ""
+    : isWeekend(form.date)
+      ? "The shop is closed Saturdays and Sundays. Choose a weekday."
+      : isPast(form.date, minDate)
+        ? "That date has already passed. Choose today or a later date."
+        : "";
+
   return (
     <div>
       <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
@@ -16,14 +26,17 @@ export default function StepSchedule({ form, update, minDate }) {
         <label htmlFor="preferred-date" className="eyebrow block">
           Preferred date
         </label>
-        <input
+        <DatePicker
           id="preferred-date"
-          type="date"
-          min={minDate}
           value={form.date}
-          onChange={(event) => update({ date: event.target.value })}
-          className={`${inputClass} mt-2 max-w-xs`}
+          minDate={minDate}
+          onChange={(date) => update({ date })}
         />
+        {dateMessage && (
+          <p role="alert" className="mt-2 text-[12px] font-medium text-destructive">
+            {dateMessage}
+          </p>
+        )}
       </div>
 
       <div className="mt-5">
@@ -35,7 +48,6 @@ export default function StepSchedule({ form, update, minDate }) {
           className="mt-2 grid-cols-2 sm:grid-cols-3"
         />
       </div>
-
     </div>
   );
 }

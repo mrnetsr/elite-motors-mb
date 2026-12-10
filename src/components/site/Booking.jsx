@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { cn } from "@/lib/utils";
 import { STEPS } from "./booking/options";
+import { isUnavailable } from "./booking/dates";
 import StepModel from "./booking/StepModel";
 import StepService from "./booking/StepService";
 import StepSchedule from "./booking/StepSchedule";
@@ -24,10 +25,12 @@ const EMPTY_FORM = {
   notes: "",
 };
 
-function isStepValid(step, form) {
+function isStepValid(step, form, minDate) {
   if (step === 0) return Boolean(form.model);
   if (step === 1) return Boolean(form.service);
-  if (step === 2) return Boolean(form.date && form.time);
+  if (step === 2) {
+    return Boolean(form.date && form.time) && !isUnavailable(form.date, minDate);
+  }
   return (
     form.name.trim().length > 1 &&
     /^\S+@\S+\.\S+$/.test(form.email.trim()) &&
@@ -60,11 +63,13 @@ export default function Booking({ presetService, presetToken }) {
   const update = (patch) => setForm((prev) => ({ ...prev, ...patch }));
 
   const handleNext = () => {
-    if (!isStepValid(step, form)) {
+    if (!isStepValid(step, form, minDate)) {
       setError(
         step === 3
           ? "Add your name, a valid email and a 10-digit phone number so we can reach you."
-          : "Pick an option above to continue."
+          : step === 2
+            ? "Choose a weekday drop-off date and a time window to continue."
+            : "Pick an option above to continue."
       );
       return;
     }
