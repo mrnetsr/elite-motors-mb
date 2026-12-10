@@ -1,4 +1,4 @@
-import { inputClass } from "./options";
+import TextField from "./TextField";
 
 export default function StepContact({ form, update }) {
   return (
@@ -16,55 +16,54 @@ export default function StepContact({ form, update }) {
           <label htmlFor="customer-name" className="eyebrow block">
             Full name
           </label>
-          <input
+          <TextField
             id="customer-name"
-            type="text"
-            autoComplete="name"
             value={form.name}
-            onChange={(event) => update({ name: event.target.value })}
+            onChange={(name) => update({ name })}
+            autoComplete="name"
             placeholder="Alex Whitfield"
-            className={`${inputClass} mt-2`}
+            className="mt-2"
           />
         </div>
         <div>
           <label htmlFor="customer-phone" className="eyebrow block">
             Phone
           </label>
-          <input
+          <TextField
             id="customer-phone"
+            value={form.phone}
+            onChange={(phone) => update({ phone })}
             type="tel"
             autoComplete="tel"
-            value={form.phone}
-            onChange={(event) => update({ phone: event.target.value })}
             placeholder="(949) 555-0134"
-            className={`${inputClass} mt-2`}
+            className="mt-2"
           />
         </div>
         <div>
           <label htmlFor="customer-email" className="eyebrow block">
             Email
           </label>
-          <input
+          <TextField
             id="customer-email"
+            value={form.email}
+            onChange={(email) => update({ email })}
             type="email"
             autoComplete="email"
-            value={form.email}
-            onChange={(event) => update({ email: event.target.value })}
             placeholder="you@email.com"
-            className={`${inputClass} mt-2`}
+            className="mt-2"
           />
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="customer-notes" className="eyebrow block">
             Anything else? (optional)
           </label>
-          <textarea
+          <TextField
             id="customer-notes"
-            rows={3}
             value={form.notes}
-            onChange={(event) => update({ notes: event.target.value })}
+            onChange={(notes) => update({ notes })}
+            rows={3}
             placeholder="Warning lights, noises, or anything else we should know"
-            className={`${inputClass} mt-2 resize-none`}
+            className="mt-2 resize-none"
           />
         </div>
       </div>

@@ -1,7 +1,6 @@
 import ChoiceGrid from "./ChoiceGrid";
-import { MODELS, inputClass } from "./options";
-
-const digitsOnly = (value, maxLength) => value.replace(/\D/g, "").slice(0, maxLength);
+import TextField from "./TextField";
+import { MODELS } from "./options";
 
 export default function StepModel({ form, update }) {
   return (
@@ -28,17 +27,14 @@ export default function StepModel({ form, update }) {
           <label htmlFor="model-year" className="eyebrow block">
             Year
           </label>
-          <input
+          <TextField
             id="model-year"
-            name="model-year"
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
+            value={form.year}
+            onChange={(year) => update({ year })}
+            digits
             maxLength={4}
             placeholder="2019"
-            value={form.year}
-            onChange={(event) => update({ year: digitsOnly(event.target.value, 4) })}
-            className={`${inputClass} mt-2`}
+            className="mt-2"
           />
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
             Parts and fluids change by model year.
@@ -47,17 +43,14 @@ export default function StepModel({ form, update }) {
           <label htmlFor="model-mileage" className="eyebrow mt-5 block">
             Mileage
           </label>
-          <input
+          <TextField
             id="model-mileage"
-            name="model-mileage"
-            type="text"
-            inputMode="numeric"
-            autoComplete="off"
+            value={form.mileage}
+            onChange={(mileage) => update({ mileage })}
+            digits
             maxLength={7}
             placeholder="68400"
-            value={form.mileage}
-            onChange={(event) => update({ mileage: digitsOnly(event.target.value, 7) })}
-            className={`${inputClass} mt-2`}
+            className="mt-2"
           />
         </div>
       </div>
@@ -66,16 +59,14 @@ export default function StepModel({ form, update }) {
         <label htmlFor="model-vin" className="eyebrow block">
           VIN (if available)
         </label>
-        <input
+        <TextField
           id="model-vin"
-          name="model-vin"
-          type="text"
-          autoComplete="off"
-          placeholder="17 characters, on the windshield or door jamb"
-          maxLength={17}
           value={form.vin}
-          onChange={(event) => update({ vin: event.target.value.toUpperCase() })}
-          className={`${inputClass} mt-2 font-mono uppercase tracking-[0.08em]`}
+          onChange={(vin) => update({ vin })}
+          uppercase
+          maxLength={17}
+          placeholder="17 characters, on the windshield or door jamb"
+          className="mt-2 font-mono uppercase tracking-[0.08em]"
         />
       </div>
     </div>

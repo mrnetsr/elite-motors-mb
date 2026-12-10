@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Image } from "@/components/ui/image";
 
 const PHOTOS = [
@@ -15,7 +16,7 @@ const PHOTOS = [
   },
 ];
 
-export default function ShopPhotos() {
+function ShopPhotos() {
   return (
     <ul className="mb-10 grid grid-cols-3 gap-2 sm:gap-3">
       {PHOTOS.map((photo) => (
@@ -31,3 +32,5 @@ export default function ShopPhotos() {
     </ul>
   );
 }
+
+export default memo(ShopPhotos);

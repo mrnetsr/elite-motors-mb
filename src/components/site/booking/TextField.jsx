@@ -1,0 +1,56 @@
+import { useEffect, useRef } from "react";
+import { cn } from "@/lib/utils";
+import { inputClass } from "./options";
+
+/**
+ * Uncontrolled text field: the browser owns the text while the visitor types, so
+ * fast keystrokes can never be dropped by a re-render. State is still updated on
+ * every change, and the field re-syncs when the stored value changes from outside
+ * (for example the form reset).
+ */
+export default function TextField({
+  id,
+  value,
+  onChange,
+  digits = false,
+  uppercase = false,
+  maxLength,
+  className,
+  rows,
+  ...rest
+}) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const input = ref.current;
+    if (input && document.activeElement !== input && input.value !== value) {
+      input.value = value;
+    }
+  }, [value]);
+
+  const handleChange = (event) => {
+    const raw = event.target.value;
+    let next = raw;
+    if (digits) next = next.replace(/\D/g, "");
+    if (maxLength) next = next.slice(0, maxLength);
+    if (uppercase) next = next.toUpperCase();
+    if (next !== raw) event.target.value = next;
+    onChange(next);
+  };
+
+  const Element = rows ? "textarea" : "input";
+
+  return (
+    <Element
+      ref={ref}
+      id={id}
+      name={id}
+      {...(rows ? { rows } : { type: "text", autoComplete: "off" })}
+      defaultValue={value}
+      maxLength={maxLength}
+      onChange={handleChange}
+      className={cn(inputClass, className)}
+      {...rest}
+    />
+  );
+}

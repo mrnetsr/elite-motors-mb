@@ -1,16 +1,19 @@
-import { CalendarDays, Car, Phone, Wrench } from "lucide-react";
+import { CalendarDays, Car, Clock, Phone, Wrench } from "lucide-react";
+import { formatDate } from "./dates";
 
 const ROWS = [
   { key: "model", label: "Vehicle", icon: Car },
   { key: "service", label: "Service", icon: Wrench },
-  { key: "dropoff", label: "Drop-off", icon: CalendarDays },
+  { key: "date", label: "Drop-off date", icon: CalendarDays },
+  { key: "time", label: "Drop-off window", icon: Clock },
 ];
 
 export default function RequestSummary({ form }) {
   const values = {
     model: [form.year, form.model].filter(Boolean).join(" "),
     service: form.service,
-    dropoff: [form.date, form.time].filter(Boolean).join(" · "),
+    date: formatDate(form.date),
+    time: form.time,
   };
 
   return (
