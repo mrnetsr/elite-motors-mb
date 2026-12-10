@@ -56,7 +56,7 @@ export default function Header() {
         <div className="flex items-center gap-4 sm:gap-6 lg:gap-9">
           <a
             href="tel:+19497687058"
-            className="hidden items-center gap-2.5 font-mono text-[15px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground sm:flex lg:text-[19px]"
+            className="hidden items-center gap-2.5 font-mono text-[16px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground sm:flex lg:text-[20px]"
           >
             <Phone className="h-5 w-5" aria-hidden="true" />
             (949) 768-7058
