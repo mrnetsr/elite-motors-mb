@@ -1,4 +1,8 @@
 import { Star } from "lucide-react";
+import CarfaxReviews from "@/components/site/CarfaxReviews";
+
+const GOOGLE_REVIEWS_URL =
+  "https://www.google.com/search?q=Elite+Motors+Inc+Mission+Viejo+CA+reviews";
 
 const REVIEWS = [
   {
@@ -37,22 +41,27 @@ export default function Testimonials() {
       <div className="elite-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[46ch]">
-            <span className="eyebrow">Service Log · Owner Reviews</span>
+            <span className="eyebrow">Owner Reviews</span>
             <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
               Dealership work. Half the invoice.
             </h2>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="flex gap-0.5" aria-hidden="true">
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-3 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          >
+            <span className="flex gap-0.5" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
               ))}
-            </div>
-            <p className="text-xs text-muted-foreground">
+            </span>
+            <span className="text-xs text-muted-foreground group-hover:underline">
               <span className="font-medium text-foreground">5.0</span> average across 46 Google
               reviews
-            </p>
-          </div>
+            </span>
+          </a>
         </div>
 
         <div className="mt-10 grid gap-3 md:grid-cols-2">
@@ -85,6 +94,8 @@ export default function Testimonials() {
             </figure>
           ))}
         </div>
+
+        <CarfaxReviews />
       </div>
     </section>
   );
