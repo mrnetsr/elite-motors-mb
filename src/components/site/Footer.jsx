@@ -7,7 +7,8 @@ const DIRECTIONS =
   "https://www.google.com/maps/dir/?api=1&destination=23725+Via+Fabricante+%23F+Mission+Viejo+CA+92691";
 
 const HOURS = [
-  { day: "Monday – Friday", time: "7:30 AM – 5:00 PM" },
+  { day: "Monday – Thursday", time: "7:30 AM – 5:00 PM" },
+  { day: "Friday", time: "7:30 AM – 4:00 PM" },
   { day: "Saturday", time: "Closed" },
   { day: "Sunday", time: "Closed" },
 ];

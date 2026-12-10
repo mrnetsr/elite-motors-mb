@@ -8,8 +8,8 @@ export default function StepSchedule({ form, update, minDate }) {
         When would you like to drop it off?
       </h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-        The shop is open Monday through Friday, 7:30 AM to 5:00 PM. We confirm the exact
-        window by phone.
+        The shop is open Monday through Friday, 7:30 AM to 5:00 PM, with the last drop-off
+        window at 4:00 PM. We confirm the exact time by phone.
       </p>
 
       <div className="mt-5">
@@ -36,23 +36,6 @@ export default function StepSchedule({ form, update, minDate }) {
         />
       </div>
 
-      <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-lg border border-border bg-card p-3.5 transition-colors hover:border-primary/50">
-        <input
-          type="checkbox"
-          checked={form.loaner}
-          onChange={(event) => update({ loaner: event.target.checked })}
-          className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary))]"
-        />
-        <span>
-          <span className="block text-[13px] font-medium text-foreground">
-            Request a free loaner car
-          </span>
-          <span className="mt-0.5 block text-[12px] leading-relaxed text-muted-foreground">
-            Available with major services, subject to availability. We will confirm with your
-            appointment.
-          </span>
-        </span>
-      </label>
     </div>
   );
 }

@@ -33,11 +33,6 @@ export default function RequestSummary({ form }) {
               </div>
             </div>
           ))}
-          {form.loaner && (
-            <div className="rounded-lg border border-border bg-card px-3 py-2 text-[11.5px] text-muted-foreground">
-              Loaner car requested
-            </div>
-          )}
         </dl>
       </div>
 
