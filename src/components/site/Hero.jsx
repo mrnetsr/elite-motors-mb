@@ -21,9 +21,9 @@ export default function Hero() {
           <div className="flex min-w-0 flex-col justify-between gap-10">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="eyebrow">Mercedes-Benz Specialist</span>
+                <span className="eyebrow text-foreground">Mercedes-Benz Specialist</span>
                 <span aria-hidden="true" className="h-3 w-px bg-border" />
-                <span className="eyebrow">Mission Viejo · California</span>
+                <span className="eyebrow text-foreground">Mission Viejo · California</span>
               </div>
               <h1 className="mt-6 max-w-[19ch] font-heading text-[clamp(2.3rem,4.9vw,4.15rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground">
                 The Dealer Alternative for Mercedes-Benz in South Orange County
@@ -65,7 +65,7 @@ export default function Hero() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium text-foreground">
                 <span className="inline-flex items-center gap-1.5">
                   <Star className="h-4 w-4 fill-primary text-primary" aria-hidden="true" />
                   <span className="font-medium text-foreground">5.0</span> from 46 Google reviews
