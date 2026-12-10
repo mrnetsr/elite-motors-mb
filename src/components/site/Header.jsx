@@ -62,9 +62,9 @@ export default function Header() {
           </a>
           <a
             href="tel:+19497687058"
-            className="hidden items-center gap-2.5 font-mono text-[16px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground sm:flex lg:text-[20px]"
+            className="hidden items-center gap-2.5 font-mono text-[17px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground sm:flex lg:text-[23px]"
           >
-            <Phone className="h-5 w-5" aria-hidden="true" />
+            <Phone className="h-6 w-6" aria-hidden="true" />
             (949) 768-7058
           </a>
           <button
@@ -95,7 +95,7 @@ export default function Header() {
             ))}
             <a
               href="tel:+19497687058"
-              className="py-4 font-mono text-sm tracking-wide text-primary-foreground"
+              className="py-4 font-mono text-base tracking-wide text-primary-foreground"
             >
               (949) 768-7058
             </a>
