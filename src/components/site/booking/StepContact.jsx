@@ -56,7 +56,7 @@ export default function StepContact({ form, update }) {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="customer-notes" className="eyebrow block">
-            Anything else? (optional)
+            Warning lights, noises, or anything else we should know
           </label>
           <textarea
             id="customer-notes"
