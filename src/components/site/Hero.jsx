@@ -65,15 +65,13 @@ export default function Hero() {
                 </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">
-                  <Star className="h-3.5 w-3.5 fill-primary text-primary" aria-hidden="true" />
+                  <Star className="h-4 w-4 fill-primary text-primary" aria-hidden="true" />
                   <span className="font-medium text-foreground">5.0</span> from 46 Google reviews
                 </span>
-                <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
+                <span aria-hidden="true" className="hidden h-4 w-px bg-border sm:block" />
                 <span>Factory warranty approved</span>
-                <span aria-hidden="true" className="hidden h-3 w-px bg-border sm:block" />
-                <span>Free loaner cars</span>
               </div>
             </div>
           </div>

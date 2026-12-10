@@ -31,39 +31,39 @@ export default function Header() {
         scrolled && "shadow-sm"
       )}
     >
-      <div className="elite-container flex h-20 items-center justify-between gap-6 lg:h-24">
+      <div className="elite-container flex h-24 items-center justify-between gap-6 lg:h-28">
         <a href="#top" className="flex flex-none items-center">
           <Image
             src={LOGO}
             alt="Elite Motors Inc."
             fittingType="fit"
-            className="h-11 w-auto mix-blend-screen lg:h-14"
+            className="h-14 w-auto mix-blend-screen lg:h-[4.5rem]"
           />
         </a>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-primary-foreground/80 transition-colors hover:text-primary-foreground lg:text-[15px]"
+              className="text-[15px] font-medium text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:text-[17px]"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div className="flex items-center gap-4 sm:gap-6 lg:gap-9">
           <a
             href="tel:+19497687058"
-            className="hidden items-center gap-2 font-mono text-[13px] tracking-wide text-primary-foreground/80 transition-colors hover:text-primary-foreground sm:flex lg:text-sm"
+            className="hidden items-center gap-2.5 font-mono text-[15px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground sm:flex lg:text-[19px]"
           >
-            <Phone className="h-4 w-4" aria-hidden="true" />
+            <Phone className="h-5 w-5" aria-hidden="true" />
             (949) 768-7058
           </a>
           <a
             href="#booking"
-            className="hidden rounded-full bg-background px-6 py-3 text-sm font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-7 lg:text-[15px]"
+            className="hidden rounded-full bg-background px-7 py-3.5 text-[15px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-8 lg:text-[17px]"
           >
             Book Service
           </a>

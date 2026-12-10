@@ -129,6 +129,6 @@
 
   .site-header {
     background-color: hsl(var(--royal));
-    border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 4px solid rgba(255, 255, 255, 0.22);
   }
 }

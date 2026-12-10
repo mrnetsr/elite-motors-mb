@@ -1,4 +1,4 @@
-import { CarFront, Gauge, ShieldCheck, Wrench } from "lucide-react";
+import { Gauge, ShieldCheck, Wrench } from "lucide-react";
 
 const ITEMS = [
   {
@@ -16,18 +16,13 @@ const ITEMS = [
     title: "Factory Warranty Approved",
     sub: "We stamp your service book",
   },
-  {
-    icon: CarFront,
-    title: "Free Loaner Cars",
-    sub: "Available with major services",
-  },
 ];
 
 export default function TrustBar() {
   return (
     <section id="why-elite" aria-label="Why Elite Motors" className="bg-primary">
       <div className="elite-container">
-        <ul className="grid divide-y divide-white/20 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <ul className="grid divide-y divide-white/20 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3 lg:divide-x">
           {ITEMS.map(({ icon: Icon, title, sub }) => (
             <li
               key={title}
