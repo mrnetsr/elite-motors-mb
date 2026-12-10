@@ -49,7 +49,12 @@ export default function Booking({ presetService, presetToken }) {
   const cardRef = useRef(null);
 
   const revealCard = () => {
-    cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const card = cardRef.current;
+    if (!card) return;
+    const { top } = card.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight * 0.5) {
+      card.scrollIntoView({ block: "start" });
+    }
   };
 
   useEffect(() => {
@@ -152,7 +157,7 @@ export default function Booking({ presetService, presetToken }) {
 
         <div
           ref={cardRef}
-          className="mt-10 scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+          className="mt-10 scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
         >
           {submitted ? (
             <div className="p-7 sm:p-10">

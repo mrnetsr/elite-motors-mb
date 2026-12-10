@@ -21,16 +21,27 @@ export function formatDate(iso) {
   return `${MONTHS[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`;
 }
 
-// Accepts MM/DD/YYYY or YYYY-MM-DD and returns an ISO date, or "" when unreadable.
+// Accepts MM/DD/YYYY, MM/DD/YY, YYYY-MM-DD or "Dec 15, 2026" and returns an ISO date, or "" when unreadable.
 export function parseInputDate(text) {
   const value = (text || "").trim();
-  let match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(value);
+  let match = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(value);
   if (match) {
-    return toIso(new Date(Number(match[3]), Number(match[1]) - 1, Number(match[2])));
+    const year = match[3].length === 2 ? 2000 + Number(match[3]) : Number(match[3]);
+    return toIso(new Date(year, Number(match[1]) - 1, Number(match[2])));
   }
   match = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(value);
   if (match) {
     return toIso(new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  }
+  // "Dec 15, 2026" — the format the field shows after a date is chosen from the calendar.
+  match = /^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:,)?\s+(\d{4})$/.exec(value);
+  if (match) {
+    const monthIndex = MONTHS.findIndex((name) =>
+      match[1].toLowerCase().startsWith(name.toLowerCase())
+    );
+    if (monthIndex >= 0) {
+      return toIso(new Date(Number(match[3]), monthIndex, Number(match[2])));
+    }
   }
   return "";
 }

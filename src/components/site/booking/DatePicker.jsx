@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,12 @@ export default function DatePicker({ id, value, minDate, onChange }) {
   const [text, setText] = useState(formatDate(value));
   const [viewMonth, setViewMonth] = useState(() => monthStart(fromIso(value) || new Date()));
 
+  // Keep whatever the visitor typed. Only reformat when the date comes from the calendar.
+  const typedIso = useRef(null);
+
   useEffect(() => {
+    if (typedIso.current === value) return;
+    typedIso.current = null;
     setText(formatDate(value));
     const date = fromIso(value);
     if (date) setViewMonth(monthStart(date));
@@ -41,6 +46,7 @@ export default function DatePicker({ id, value, minDate, onChange }) {
   ];
 
   const pick = (date) => {
+    typedIso.current = null;
     onChange(toIso(date));
     setOpen(false);
   };
@@ -55,8 +61,10 @@ export default function DatePicker({ id, value, minDate, onChange }) {
         value={text}
         onChange={(event) => {
           const next = event.target.value;
+          const iso = parseInputDate(next);
+          typedIso.current = iso;
           setText(next);
-          onChange(parseInputDate(next));
+          onChange(iso);
         }}
         aria-invalid={invalid || undefined}
         className={cn(
