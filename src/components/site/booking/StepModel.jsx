@@ -1,6 +1,8 @@
 import ChoiceGrid from "./ChoiceGrid";
 import { MODELS, inputClass } from "./options";
 
+const digitsOnly = (value, maxLength) => value.replace(/\D/g, "").slice(0, maxLength);
+
 export default function StepModel({ form, update }) {
   return (
     <div>
@@ -28,13 +30,14 @@ export default function StepModel({ form, update }) {
           </label>
           <input
             id="model-year"
-            type="number"
+            name="model-year"
+            type="text"
             inputMode="numeric"
-            min="1980"
-            max="2030"
+            autoComplete="off"
+            maxLength={4}
             placeholder="2019"
             value={form.year}
-            onChange={(event) => update({ year: event.target.value })}
+            onChange={(event) => update({ year: digitsOnly(event.target.value, 4) })}
             className={`${inputClass} mt-2`}
           />
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
@@ -46,12 +49,14 @@ export default function StepModel({ form, update }) {
           </label>
           <input
             id="model-mileage"
-            type="number"
+            name="model-mileage"
+            type="text"
             inputMode="numeric"
-            min="0"
-            placeholder="68,400"
+            autoComplete="off"
+            maxLength={7}
+            placeholder="68400"
             value={form.mileage}
-            onChange={(event) => update({ mileage: event.target.value })}
+            onChange={(event) => update({ mileage: digitsOnly(event.target.value, 7) })}
             className={`${inputClass} mt-2`}
           />
         </div>
@@ -63,7 +68,9 @@ export default function StepModel({ form, update }) {
         </label>
         <input
           id="model-vin"
+          name="model-vin"
           type="text"
+          autoComplete="off"
           placeholder="17 characters, on the windshield or door jamb"
           maxLength={17}
           value={form.vin}

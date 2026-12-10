@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { cn } from "@/lib/utils";
@@ -46,6 +46,11 @@ export default function Booking({ presetService, presetToken }) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const [minDate, setMinDate] = useState("");
+  const cardRef = useRef(null);
+
+  const revealCard = () => {
+    cardRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   useEffect(() => {
     const today = new Date();
@@ -76,6 +81,7 @@ export default function Booking({ presetService, presetToken }) {
     }
     setError("");
     setStep((prev) => Math.min(prev + 1, STEPS.length - 1));
+    revealCard();
   };
 
   const handleSubmit = async () => {
@@ -102,6 +108,7 @@ export default function Booking({ presetService, presetToken }) {
         status: "new",
       });
       setSubmitted(true);
+      revealCard();
     } catch {
       setError("That request did not go through. Please call us at (949) 768-7058.");
     } finally {
@@ -143,7 +150,10 @@ export default function Booking({ presetService, presetToken }) {
           </p>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+        <div
+          ref={cardRef}
+          className="mt-10 scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+        >
           {submitted ? (
             <div className="p-7 sm:p-10">
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-primary/30 bg-primary/10">
@@ -235,6 +245,7 @@ export default function Booking({ presetService, presetToken }) {
                     onClick={() => {
                       setError("");
                       setStep((prev) => Math.max(prev - 1, 0));
+                      revealCard();
                     }}
                     disabled={step === 0}
                     className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-0"
