@@ -8,7 +8,7 @@ const ROWS = [
 
 export default function RequestSummary({ form }) {
   const values = {
-    model: form.model,
+    model: [form.year, form.model].filter(Boolean).join(" "),
     service: form.service,
     dropoff: [form.date, form.time].filter(Boolean).join(" · "),
   };

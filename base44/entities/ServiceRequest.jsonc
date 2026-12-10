@@ -18,6 +18,14 @@
       "type": "string",
       "description": "Mercedes-Benz model (C-Class, E-Class, GLE, etc.)"
     },
+    "model_year": {
+      "type": "string",
+      "description": "Model year of the vehicle"
+    },
+    "vin": {
+      "type": "string",
+      "description": "VIN if the customer provided it"
+    },
     "service": {
       "type": "string",
       "description": "Service requested from the menu or described by the customer"

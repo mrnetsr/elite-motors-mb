@@ -1,14 +1,14 @@
 export const MODELS = [
-  { label: "C-Class", sub: "Sedan / Coupe" },
-  { label: "E-Class", sub: "Sedan / Wagon" },
-  { label: "S-Class", sub: "Flagship sedan" },
-  { label: "GLC", sub: "Compact SUV" },
-  { label: "GLE", sub: "Mid-size SUV" },
-  { label: "GLS", sub: "Seven-seat SUV" },
-  { label: "GLA / GLB", sub: "Compact SUV" },
-  { label: "G-Class", sub: "G-Wagon" },
-  { label: "SL / AMG GT", sub: "Roadster / Coupe" },
-  { label: "Other Mercedes", sub: "Tell us in notes" },
+  "C-Class",
+  "E-Class",
+  "S-Class",
+  "GLC",
+  "GLE",
+  "GLS",
+  "GLA / GLB",
+  "G-Class",
+  "SL / AMG GT",
+  "Other Mercedes",
 ];
 
 export const SERVICES = [

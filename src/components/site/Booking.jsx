@@ -12,6 +12,8 @@ import ShopPhotos from "@/components/site/ShopPhotos";
 
 const EMPTY_FORM = {
   model: "",
+  year: "",
+  vin: "",
   service: "",
   date: "",
   time: "",
@@ -83,6 +85,8 @@ export default function Booking({ presetService, presetToken }) {
         email: form.email.trim(),
         phone: form.phone.trim(),
         model: form.model,
+        model_year: form.year.trim(),
+        vin: form.vin.trim(),
         service: form.service,
         preferred_date: form.date,
         preferred_time: form.time,
@@ -204,9 +208,7 @@ export default function Booking({ presetService, presetToken }) {
                 </div>
 
                 <div className="mt-7 min-h-[290px]">
-                  {step === 0 && (
-                    <StepModel value={form.model} onChange={(model) => update({ model })} />
-                  )}
+                  {step === 0 && <StepModel form={form} update={update} />}
                   {step === 1 && (
                     <StepService value={form.service} onChange={(service) => update({ service })} />
                   )}
