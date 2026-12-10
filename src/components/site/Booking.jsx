@@ -14,6 +14,7 @@ import ShopPhotos from "@/components/site/ShopPhotos";
 const EMPTY_FORM = {
   model: "",
   year: "",
+  mileage: "",
   vin: "",
   service: "",
   date: "",
@@ -91,6 +92,7 @@ export default function Booking({ presetService, presetToken }) {
         phone: form.phone.trim(),
         model: form.model,
         model_year: form.year.trim(),
+        mileage: form.mileage.trim(),
         vin: form.vin.trim(),
         service: form.service,
         preferred_date: form.date,

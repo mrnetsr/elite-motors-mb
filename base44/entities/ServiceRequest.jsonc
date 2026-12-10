@@ -22,6 +22,10 @@
       "type": "string",
       "description": "Model year of the vehicle"
     },
+    "mileage": {
+      "type": "string",
+      "description": "Current odometer mileage of the vehicle"
+    },
     "vin": {
       "type": "string",
       "description": "VIN if the customer provided it"

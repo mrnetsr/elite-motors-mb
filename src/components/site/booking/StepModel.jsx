@@ -40,6 +40,20 @@ export default function StepModel({ form, update }) {
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
             Parts and fluids change by model year.
           </p>
+
+          <label htmlFor="model-mileage" className="eyebrow mt-5 block">
+            Mileage
+          </label>
+          <input
+            id="model-mileage"
+            type="number"
+            inputMode="numeric"
+            min="0"
+            placeholder="68,400"
+            value={form.mileage}
+            onChange={(event) => update({ mileage: event.target.value })}
+            className={`${inputClass} mt-2`}
+          />
         </div>
       </div>
 
