@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { useServerFn } from "@tanstack/react-start";
+import { submitServiceRequest } from "@/lib/server-fns";
 import { cn } from "@/lib/utils";
 import { STEPS } from "./booking/options";
 import { isUnavailable } from "./booking/dates";
@@ -47,6 +48,7 @@ export default function Booking({ presetService, presetToken }) {
   const [error, setError] = useState("");
   const [minDate, setMinDate] = useState("");
   const cardRef = useRef(null);
+  const submitRequest = useServerFn(submitServiceRequest);
 
   const revealCard = () => {
     const card = cardRef.current;
@@ -97,20 +99,21 @@ export default function Booking({ presetService, presetToken }) {
     setSubmitting(true);
     setError("");
     try {
-      await base44.entities.ServiceRequest.create({
-        customer_name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        model: form.model,
-        model_year: form.year.trim(),
-        mileage: form.mileage.trim(),
-        vin: form.vin.trim(),
-        service: form.service,
-        preferred_date: form.date,
-        preferred_time: form.time,
-        loaner_requested: form.loaner,
-        notes: form.notes.trim(),
-        status: "new",
+      await submitRequest({
+        data: {
+          customer_name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          model: form.model,
+          model_year: form.year.trim(),
+          mileage: form.mileage.trim(),
+          vin: form.vin.trim(),
+          service: form.service,
+          preferred_date: form.date,
+          preferred_time: form.time,
+          loaner_requested: form.loaner,
+          notes: form.notes.trim(),
+        },
       });
       setSubmitted(true);
       revealCard();
