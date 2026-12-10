@@ -56,14 +56,14 @@ export default function StepContact({ form, update }) {
         </div>
         <div className="sm:col-span-2">
           <label htmlFor="customer-notes" className="eyebrow block">
-            Warning lights, noises, or anything else we should know
+            Anything else? (optional)
           </label>
           <textarea
             id="customer-notes"
             rows={3}
             value={form.notes}
             onChange={(event) => update({ notes: event.target.value })}
-            placeholder="Year, mileage, or the noise you are hearing."
+            placeholder="Warning lights, noises, or anything else we should know"
             className={`${inputClass} mt-2 resize-none`}
           />
         </div>
