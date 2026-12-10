@@ -55,17 +55,17 @@ export default function Header() {
 
         <div className="flex items-center gap-4 sm:gap-6 lg:gap-9">
           <a
+            href="#booking"
+            className="hidden rounded-full bg-background px-7 py-3.5 text-[15px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-8 lg:text-[17px]"
+          >
+            Book Service
+          </a>
+          <a
             href="tel:+19497687058"
             className="hidden items-center gap-2.5 font-mono text-[16px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground sm:flex lg:text-[20px]"
           >
             <Phone className="h-5 w-5" aria-hidden="true" />
             (949) 768-7058
-          </a>
-          <a
-            href="#booking"
-            className="hidden rounded-full bg-background px-7 py-3.5 text-[15px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-8 lg:text-[17px]"
-          >
-            Book Service
           </a>
           <button
             type="button"
