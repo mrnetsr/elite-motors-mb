@@ -124,7 +124,7 @@ export default function Booking({ presetService, presetToken }) {
         <div className="max-w-[54ch]">
           <span className="eyebrow">Instant Estimate</span>
           <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
-            Your estimate and drop-off slot, in four steps.
+            Send your Mercedes details in four steps—get a real estimate straight from our desk.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Tell us the car and the service. A service writer or the owner comes back with a

@@ -39,7 +39,7 @@ export default function Testimonials() {
           <div className="max-w-[46ch]">
             <span className="eyebrow">Service Log · Owner Reviews</span>
             <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
-              Dealership work. Half the invoice. You talk to the owner.
+              Dealership work. Half the invoice.
             </h2>
           </div>
           <div className="flex items-center gap-3">

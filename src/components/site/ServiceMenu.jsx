@@ -130,12 +130,12 @@ export default function ServiceMenu({ onRequestQuote }) {
       <div className="elite-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[52ch]">
-            <span className="eyebrow">Service Menu</span>
+            <span className="eyebrow text-[13px]">Service Menu</span>
             <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
-              Everything a Mercedes needs, quoted before we start.
+              Factory-level Mercedes care, priced upfront before a wrench turns.
             </h2>
           </div>
-          <p className="max-w-[34ch] text-sm leading-relaxed text-muted-foreground">
+          <p className="max-w-[38ch] text-base leading-relaxed text-muted-foreground">
             Select a category to see what is included. Every job is quoted for your model
             and year, and nothing is ordered without your approval.
           </p>
