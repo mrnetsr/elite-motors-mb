@@ -28,7 +28,7 @@ const EMPTY_FORM = {
 };
 
 function isStepValid(step, form, minDate) {
-  if (step === 0) return Boolean(form.model);
+  if (step === 0) return Boolean(form.model) && form.year.trim().length === 4;
   if (step === 1) return Boolean(form.service);
   if (step === 2) {
     return Boolean(form.date && form.time) && !isUnavailable(form.date, minDate);
@@ -82,7 +82,9 @@ export default function Booking({ presetService, presetToken }) {
           ? "Add your name, a valid email and a 10-digit phone number so we can reach you."
           : step === 2
             ? "Choose a weekday drop-off date and a time window to continue."
-            : "Pick an option above to continue."
+            : step === 0
+              ? "Select your model and enter the four-digit model year to continue."
+              : "Pick an option above to continue."
       );
       return;
     }

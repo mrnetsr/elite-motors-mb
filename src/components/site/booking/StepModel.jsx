@@ -33,7 +33,6 @@ export default function StepModel({ form, update }) {
             onChange={(year) => update({ year })}
             digits
             maxLength={4}
-            placeholder="2019"
             className="mt-2"
           />
           <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
@@ -49,7 +48,6 @@ export default function StepModel({ form, update }) {
             onChange={(mileage) => update({ mileage })}
             digits
             maxLength={7}
-            placeholder="68400"
             className="mt-2"
           />
         </div>
