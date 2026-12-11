@@ -40,28 +40,11 @@ export default function Hero() {
 
               <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
                 <a
-                  href="#booking"
+                  href="#start-request"
                   className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
                 >
                   Book Service Appointment
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#estimate"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-full border border-border px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
-                >
-                  Get a Free Estimate
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
-                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                  >
-                    <path d="M4 12h15" strokeLinecap="round" />
-                    <path d="M13 6l7 6-7 6" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
                 </a>
               </div>
 

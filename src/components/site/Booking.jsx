@@ -147,8 +147,13 @@ export default function Booking({ presetService, presetToken }) {
       />
       <div className="elite-container relative">
         <ShopPhotos />
+        <span
+          id="start-request"
+          aria-hidden="true"
+          className="block scroll-mt-24 lg:scroll-mt-28"
+        />
         <div className="max-w-[54ch]">
-          <span className="eyebrow">Instant Estimate</span>
+          <span className="eyebrow">Schedule Service</span>
           <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
             Send your Mercedes details in four steps—get a real estimate straight from our desk.
           </h2>

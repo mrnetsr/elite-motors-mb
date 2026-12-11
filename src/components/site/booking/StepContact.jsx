@@ -21,7 +21,6 @@ export default function StepContact({ form, update }) {
             value={form.name}
             onChange={(name) => update({ name })}
             autoComplete="name"
-            placeholder="Alex Whitfield"
             className="mt-2"
           />
         </div>
@@ -34,8 +33,8 @@ export default function StepContact({ form, update }) {
             value={form.phone}
             onChange={(phone) => update({ phone })}
             type="tel"
+            phone
             autoComplete="tel"
-            placeholder="(949) 555-0134"
             className="mt-2"
           />
         </div>
@@ -49,7 +48,6 @@ export default function StepContact({ form, update }) {
             onChange={(email) => update({ email })}
             type="email"
             autoComplete="email"
-            placeholder="you@email.com"
             className="mt-2"
           />
         </div>
@@ -62,7 +60,6 @@ export default function StepContact({ form, update }) {
             value={form.notes}
             onChange={(notes) => update({ notes })}
             rows={3}
-            placeholder="Warning lights, noises, or anything else we should know"
             className="mt-2 resize-none"
           />
         </div>

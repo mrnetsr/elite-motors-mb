@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Disc3, Snowflake, Wrench, Zap } from "lucide-react";
+import { Disc3, Snowflake, Wrench, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -121,7 +121,7 @@ const TABS = [
   },
 ];
 
-export default function ServiceMenu({ onRequestQuote }) {
+export default function ServiceMenu() {
   const [active, setActive] = useState(TABS[0].id);
   const activeTab = TABS.find((tab) => tab.id === active) ?? TABS[0];
 
@@ -198,14 +198,6 @@ export default function ServiceMenu({ onRequestQuote }) {
                     {item.desc}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onRequestQuote?.(item.name)}
-                  className="mt-5 inline-flex items-center gap-1.5 self-start text-[11.5px] font-semibold uppercase tracking-[0.14em] text-primary transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  Request Quote
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
               </article>
             ))}
           </div>
