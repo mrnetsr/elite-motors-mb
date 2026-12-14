@@ -25,7 +25,7 @@ export default function Hero() {
                 <span aria-hidden="true" className="h-3 w-px bg-border" />
                 <span className="eyebrow text-foreground">Mission Viejo · California</span>
               </div>
-              <h1 className="mt-6 max-w-[19ch] font-heading text-[clamp(2.3rem,4.9vw,4.15rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-red-600">
+              <h1 className="mt-6 max-w-[19ch] font-heading text-[clamp(2.3rem,4.9vw,4.15rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground">
                 The Dealer Alternative for Mercedes-Benz in South Orange County
                 <span className="text-primary"> — Without the Dealer Pricing.</span>
               </h1>
