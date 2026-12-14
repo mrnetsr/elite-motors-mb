@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Disc3, Snowflake, Wrench, Zap } from "lucide-react";
-import { cn } from "@/lib/utils";
+import ServiceTabs from "./ServiceTabs";
 
 const TABS = [
   {
@@ -141,35 +141,7 @@ export default function ServiceMenu() {
           </p>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Service categories"
-          className="mt-10 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {TABS.map(({ id, label, icon: Icon }) => {
-            const selected = id === active;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                id={`tab-${id}`}
-                aria-selected={selected}
-                aria-controls={`panel-${id}`}
-                onClick={() => setActive(id)}
-                className={cn(
-                  "inline-flex flex-none items-center gap-2 rounded-full border px-4 py-2.5 text-[12.5px] font-medium tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                  selected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border text-muted-foreground hover:border-primary/50 hover:text-primary"
-                )}
-              >
-                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <ServiceTabs tabs={TABS} active={active} onChange={setActive} />
 
         <div
           role="tabpanel"

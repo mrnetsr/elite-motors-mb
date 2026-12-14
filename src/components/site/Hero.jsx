@@ -60,7 +60,7 @@ export default function Hero() {
           </div>
 
           {/* photo */}
-          <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-secondary shadow-sm lg:aspect-[602/628]">
+          <figure className="relative order-first aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-secondary shadow-sm lg:order-none lg:aspect-[602/628]">
             <Image
               src={HERO_IMAGE}
               alt="Two Elite Motors technicians checking a white Mercedes-Benz on the lift inside the Mission Viejo service bay"
