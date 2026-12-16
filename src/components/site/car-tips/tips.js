@@ -1,5 +1,180 @@
 export const TIPS = [
   {
+    id: "slow-down-steady-speed",
+    category: "Fuel Economy",
+    readTime: "3 min read",
+    title: "Slow down and hold a steady speed",
+    excerpt:
+      "Driving 55 instead of 65 can improve fuel economy 10 to 15 percent. Holding a constant speed is the other half of the saving.",
+    intro:
+      "Speed and throttle discipline are the two biggest levers you control at the pump, and neither costs anything to change.",
+    sections: [
+      {
+        heading: "55 instead of 65",
+        body: "The EPA estimates a 10 to 15 percent improvement in fuel economy simply by driving 55 miles per hour instead of 65. On a long commute that adds up quickly, and it costs you only a few minutes.",
+      },
+      {
+        heading: "Aim for a constant speed",
+        body: "Pumping the accelerator sends more fuel into the engine than cruising does. Cruise control on the highway is the easiest way to hold a steady speed, and it keeps the transmission from hunting between gears.",
+      },
+    ],
+    takeaways: [
+      "55 mph instead of 65 saves 10 to 15 percent in fuel",
+      "Cruise control holds speed and conserves fuel",
+      "Smooth throttle beats constant corrections",
+    ],
+  },
+  {
+    id: "aggressive-driving-wastes-fuel",
+    category: "Fuel Economy",
+    readTime: "3 min read",
+    title: "Aggressive driving is the most expensive habit",
+    excerpt:
+      "Fast starts, hard braking and weaving burn fuel and wear brakes and tires faster than any other driving style.",
+    intro:
+      "Aggressive driving is the one habit that charges you twice: once at the pump, and again in the service bay.",
+    sections: [
+      {
+        heading: "What it costs",
+        body: "Components such as brakes and tires wear quickly when you drive hard. Fast starts and late braking also burn noticeably more fuel, which turns a driving style into a maintenance bill.",
+      },
+      {
+        heading: "What to do instead",
+        body: "Accelerate smoothly from a stop and brake softly. Avoid fast starts, weaving in and out of traffic and hard braking, and keep a safe distance so you can anticipate traffic and brake and accelerate gradually.",
+      },
+    ],
+    takeaways: [
+      "Fast starts and hard braking wear brakes and tires",
+      "Smooth acceleration and soft braking save fuel",
+      "Following distance gives you time to react gradually",
+    ],
+  },
+  {
+    id: "no-idling",
+    category: "Fuel Economy",
+    readTime: "2 min read",
+    title: "No idling: today's engines do not need a warm-up",
+    excerpt:
+      "Start the car, drive gently, skip the driveway idle. Modern engines warm faster under light load, and idling burns fuel for nothing.",
+    intro:
+      "Warming up in the driveway is a habit from carbureted engines. Fuel injection made it unnecessary decades ago.",
+    sections: [
+      {
+        heading: "Start and go",
+        body: "Start the car immediately and gently drive away. Prolonged idling increases emissions and wastes fuel without warming the engine any faster than light driving does.",
+      },
+      {
+        heading: "Thirty seconds is the threshold",
+        body: "Turn the engine off in non-traffic situations, such as at bank lines and fast food drive-up windows, when you expect to idle more than 30 seconds.",
+      },
+    ],
+    takeaways: [
+      "Drive gently to warm up instead of idling",
+      "Idling more than 30 seconds wastes fuel",
+      "Shut the engine off in drive-up lines",
+    ],
+  },
+  {
+    id: "tire-pressure",
+    category: "Tires",
+    readTime: "3 min read",
+    title: "Tire pressure: the cheapest fuel savings you own",
+    excerpt:
+      "Properly inflated tires can cut fuel use 3 to 4 percent and last longer. The correct number is on the door-post sticker, not the sidewall.",
+    intro:
+      "Under-inflated tires increase rolling resistance, so the engine works harder for every mile. The fix takes two minutes at a service station.",
+    sections: [
+      {
+        heading: "The saving",
+        body: "Keeping tires properly inflated alone can reduce average fuel use by 3 to 4 percent. Under-inflated tires also wear more rapidly, so the same habit protects the tires themselves.",
+      },
+      {
+        heading: "Where to find the number",
+        body: "Check the vehicle's door-post sticker for the minimum cold tire inflation pressure rather than the maximum molded into the tire sidewall. Measure when the tires are cold, before a long drive.",
+      },
+    ],
+    takeaways: [
+      "Correct pressure saves 3 to 4 percent in fuel",
+      "Use the door-post sticker, not the sidewall",
+      "Check pressures cold",
+    ],
+  },
+  {
+    id: "be-kind-to-your-vehicle",
+    category: "Maintenance",
+    readTime: "4 min read",
+    title: "Be kind to your vehicle and it stays efficient",
+    excerpt:
+      "A proper tune-up, aligned wheels, clean air filters and quality fuel all protect fuel economy. The Owner's Manual is the authority.",
+    intro:
+      "Efficiency is mostly maintenance. A car that is tuned, aligned and breathing clean needs less fuel to do the same work.",
+    sections: [
+      {
+        heading: "Tune, align, breathe",
+        body: "Maintain a proper engine tune-up so the car runs efficiently, keep the wheels aligned because wheels fighting each other waste fuel, and replace air filters at the recommended intervals.",
+      },
+      {
+        heading: "Fuel quality and the manual",
+        body: "Use a fuel with good detergent additives to keep the engine clean and performing efficiently, and always consult the Owner's Manual for the correct maintenance schedule for your model.",
+      },
+    ],
+    takeaways: [
+      "Keep the engine tuned and the wheels aligned",
+      "Replace air filters at the recommended interval",
+      "Follow the Owner's Manual maintenance table",
+    ],
+  },
+  {
+    id: "windows-up-at-highway-speed",
+    category: "Fuel Economy",
+    readTime: "2 min read",
+    title: "Windows up above 50 mph",
+    excerpt:
+      "Open windows at highway speed add aerodynamic drag. Below 50 mph, fresh air is cheaper than running the compressor.",
+    intro:
+      "The windows-down versus air-conditioning question has a simple speed answer.",
+    sections: [
+      {
+        heading: "Above 50 mph",
+        body: "Driving with the windows open at highway speeds increases aerodynamic drag on the vehicle, which costs more fuel than the air conditioning would.",
+      },
+      {
+        heading: "Below 50 mph",
+        body: "Around town, keep the windows down and the A/C off when you can. Under 50 mph the drag penalty is small and the compressor load is not.",
+      },
+    ],
+    takeaways: [
+      "Windows up above 50 mph",
+      "Windows down around town saves compressor load",
+      "Drag costs more than A/C at highway speed",
+    ],
+  },
+  {
+    id: "consolidate-trips",
+    category: "Fuel Economy",
+    readTime: "2 min read",
+    title: "Consolidate trips and plan the route",
+    excerpt:
+      "One planned loop beats five cold starts. Fewer start-ups, less idling and less stop-and-go traffic all show up as fuel saved.",
+    intro:
+      "The cheapest mile is the one you do not drive. Planning errands into a single loop is the easiest saving of all.",
+    sections: [
+      {
+        heading: "Plan the loop",
+        body: "Plan ahead to consolidate your trips. That lets you bypass congested routes and cuts idling, cold start-ups and stop-and-go traffic.",
+      },
+      {
+        heading: "Share the ride",
+        body: "Whenever it is feasible, share a ride or carpool. Two errands in one car is the same saving without changing how you drive.",
+      },
+    ],
+    takeaways: [
+      "Combine errands into one planned loop",
+      "Avoid congested routes and repeated cold starts",
+      "Carpool when it fits your week",
+    ],
+  },
+  {
     id: "service-a-vs-service-b",
     category: "Maintenance",
     readTime: "5 min read",
