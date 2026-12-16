@@ -5,7 +5,7 @@ import CtaBand from "@/components/site/CtaBand";
 export const Route = createFileRoute("/_site/reviews")({
   head: () => ({
     meta: [
-      { title: "Owner Reviews — Elite Motors Inc." },
+      { title: "Customer Reviews — Elite Motors Inc." },
       {
         name: "description",
         content:

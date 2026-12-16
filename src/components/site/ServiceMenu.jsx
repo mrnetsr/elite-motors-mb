@@ -130,7 +130,7 @@ export default function ServiceMenu() {
       <div className="elite-container">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[52ch]">
-            <span className="eyebrow text-[13px]">Service Menu</span>
+            <span className="eyebrow">Service Menu</span>
             <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
               Factory-level Mercedes care, priced upfront before a wrench turns.
             </h2>

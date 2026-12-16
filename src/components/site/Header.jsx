@@ -28,8 +28,8 @@ export default function Header() {
 
   const desktopLink = (isActive) =>
     cn(
-      "text-[15px] font-bold text-primary-foreground transition-opacity lg:text-[16px]",
-      isActive ? "underline decoration-2 underline-offset-8" : "opacity-85 hover:opacity-100"
+      "text-[15px] font-bold text-primary-foreground transition-colors lg:text-[16px]",
+      isActive && "underline decoration-2 underline-offset-8"
     );
 
   return (
@@ -104,7 +104,7 @@ export default function Header() {
                 className={({ isActive }) =>
                   cn(
                     "border-b border-primary-foreground/15 py-3 text-sm font-bold text-primary-foreground",
-                    isActive ? "underline decoration-2 underline-offset-4" : "opacity-85"
+                    isActive && "underline decoration-2 underline-offset-4"
                   )
                 }
               >

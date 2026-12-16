@@ -10,7 +10,7 @@ export default function Testimonials() {
   return (
     <section id="reviews" className="scroll-mt-24 border-b border-border py-16 lg:py-24">
       <div className="elite-container">
-        <span className="eyebrow">Owner Reviews</span>
+        <span className="eyebrow">Customer Reviews</span>
         <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
           Dealership work. Half the invoice.
         </h2>
