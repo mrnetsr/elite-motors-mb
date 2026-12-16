@@ -4,7 +4,8 @@ export const GOOGLE_REVIEWS = [
     name: "Mark Zanides",
     date: "a month ago",
     rating: 5,
-    quote: "",
+    quote:
+      "Elite Motors has been servicing my Mercedes cars for 17 years. Shane, Doug, Ron and the crew are knowledgeable, friendly, fair and efficient. Don't even bother with anyone else.",
   },
   {
     id: "g2",
