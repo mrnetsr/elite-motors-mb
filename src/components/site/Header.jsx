@@ -26,12 +26,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const desktopLink = (isActive) =>
-    cn(
-      "text-[15px] font-bold text-primary-foreground transition-colors lg:text-[16px]",
-      isActive && "underline decoration-2 underline-offset-8"
-    );
-
   return (
     <header
       className={cn(
@@ -56,7 +50,8 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className={({ isActive }) => desktopLink(isActive)}
+                className="text-[15px] font-bold text-primary-foreground transition-colors lg:text-[16px]"
+                activeProps={{ className: "underline decoration-2 underline-offset-8" }}
               >
                 {item.label}
               </Link>
@@ -101,12 +96,8 @@ export default function Header() {
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
                 onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  cn(
-                    "border-b border-primary-foreground/15 py-3 text-sm font-bold text-primary-foreground",
-                    isActive && "underline decoration-2 underline-offset-4"
-                  )
-                }
+                className="border-b border-primary-foreground/15 py-3 text-sm font-bold text-primary-foreground"
+                activeProps={{ className: "underline decoration-2 underline-offset-4" }}
               >
                 {item.label}
               </Link>
