@@ -1,13 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Header from "@/components/site/Header";
 import Hero from "@/components/site/Hero";
 import TrustBar from "@/components/site/TrustBar";
-import ServiceMenu from "@/components/site/ServiceMenu";
+import QuickServices from "@/components/site/QuickServices";
+import CtaBand from "@/components/site/CtaBand";
 import Booking from "@/components/site/Booking";
-import Testimonials from "@/components/site/Testimonials";
-import Footer from "@/components/site/Footer";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_site/")({
   head: () => ({
     meta: [
       { title: "Elite Motors Inc. — Mercedes-Benz Specialists in Mission Viejo, CA" },
@@ -23,16 +21,12 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   return (
-    <div id="top" className="min-h-screen bg-background">
-      <Header />
-      <main>
-        <Hero />
-        <TrustBar />
-        <ServiceMenu />
-        <Booking />
-        <Testimonials />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <Hero />
+      <TrustBar />
+      <QuickServices />
+      <CtaBand />
+      <Booking />
+    </>
   );
 }

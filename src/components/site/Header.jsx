@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Image } from "@/components/ui/image";
@@ -7,9 +8,11 @@ const LOGO =
   "https://base44.app/api/apps/6afb995f762d71e4f1d5cfa4/files/mp/public/6afb995f762d71e4f1d5cfa4/eda91a2e4_elite-motors-logo.png";
 
 const NAV = [
-  { label: "Services", href: "#services" },
-  { label: "Reviews", href: "#reviews" },
-  { label: "Visit", href: "#visit" },
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "Reviews", to: "/reviews" },
+  { label: "Visit", to: "/visit" },
+  { label: "Car Tips", to: "/car-tips" },
 ];
 
 export default function Header() {
@@ -23,6 +26,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const desktopLink = (isActive) =>
+    cn(
+      "text-[15px] font-medium transition-colors lg:text-[16px]",
+      isActive ? "text-primary-foreground" : "text-primary-foreground/85 hover:text-primary-foreground"
+    );
+
   return (
     <header
       className={cn(
@@ -30,40 +39,42 @@ export default function Header() {
         scrolled && "shadow-sm"
       )}
     >
-      <div className="elite-container flex h-24 items-center justify-between gap-6 lg:h-28">
-        <a href="#top" className="flex flex-none items-center">
+      <div className="elite-container flex h-24 items-center justify-between gap-5 lg:h-28 lg:gap-6">
+        <Link to="/" aria-label="Elite Motors Inc. home" className="flex flex-none items-center">
           <Image
             src={LOGO}
             alt="Elite Motors Inc."
             fittingType="fit"
             className="h-14 w-auto mix-blend-screen lg:h-[4.5rem]"
           />
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
           {NAV.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-[15px] font-medium text-primary-foreground/85 transition-colors hover:text-primary-foreground lg:text-[17px]"
+            <Link
+              key={item.to}
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              className={({ isActive }) => desktopLink(isActive)}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-4 sm:gap-6 lg:gap-9">
-          <a
-            href="#booking"
-            className="hidden rounded-full bg-background px-7 py-3.5 text-[15px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-8 lg:text-[17px]"
+        <div className="flex items-center gap-4 sm:gap-5 lg:gap-6">
+          <Link
+            to="/"
+            hash="start-request"
+            className="hidden rounded-full bg-background px-6 py-3.5 text-[15px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-7 lg:text-[16px]"
           >
             Book Service
-          </a>
+          </Link>
           <a
             href="tel:+19497687058"
-            className="hidden items-center gap-2.5 font-mono text-[17px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground sm:flex lg:text-[23px]"
+            className="hidden items-center gap-2.5 font-mono text-[17px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground xl:flex"
           >
-            <Phone className="h-6 w-6" aria-hidden="true" />
+            <Phone className="h-5 w-5" aria-hidden="true" />
             (949) 768-7058
           </a>
           <button
@@ -83,14 +94,20 @@ export default function Header() {
         <div id="mobile-nav" className="site-header border-t border-primary-foreground/20 lg:hidden">
           <nav className="elite-container flex flex-col py-4" aria-label="Mobile">
             {NAV.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
+              <Link
+                key={item.to}
+                to={item.to}
+                activeOptions={{ exact: item.to === "/" }}
                 onClick={() => setOpen(false)}
-                className="border-b border-primary-foreground/15 py-3 text-sm font-medium text-primary-foreground/85 hover:text-primary-foreground"
+                className={({ isActive }) =>
+                  cn(
+                    "border-b border-primary-foreground/15 py-3 text-sm font-medium hover:text-primary-foreground",
+                    isActive ? "text-primary-foreground" : "text-primary-foreground/85"
+                  )
+                }
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
               href="tel:+19497687058"
@@ -98,13 +115,14 @@ export default function Header() {
             >
               (949) 768-7058
             </a>
-            <a
-              href="#booking"
+            <Link
+              to="/"
+              hash="start-request"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center rounded-full bg-background px-5 py-3 text-sm font-semibold text-primary"
             >
               Book Service Appointment
-            </a>
+            </Link>
           </nav>
         </div>
       )}
