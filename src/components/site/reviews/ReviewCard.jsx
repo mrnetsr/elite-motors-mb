@@ -15,10 +15,6 @@ export default function ReviewCard({ review }) {
       {review.quote && (
         <p className="mt-3 text-[14px] leading-relaxed text-foreground/85">{review.quote}</p>
       )}
-
-      {review.vehicle && (
-        <p className="mt-3 text-[12px] text-muted-foreground">{review.vehicle}</p>
-      )}
     </article>
   );
 }

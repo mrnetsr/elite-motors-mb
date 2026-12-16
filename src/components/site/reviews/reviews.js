@@ -9,30 +9,15 @@ export const GOOGLE_REVIEWS = [
   },
   {
     id: "g2",
-    name: "Maggie Heshmati",
-    date: "2 months ago",
+    name: "Taylor Pasqua",
+    date: "6 months ago",
     rating: 5,
-    quote: "",
+    quote:
+      "Genuinely never been happier with a service/communication from a car shop. Highly recommend bringing your car here.",
   },
 ];
 
 export const CARFAX_REVIEWS = [
-  {
-    id: "c1",
-    name: "2016 Mercedes-Benz E 350 owner",
-    date: "Dec 13, 2026",
-    rating: 5,
-    quote: "Great service, cheaper than the dealer.",
-    vehicle: "Service visit · Mission Viejo",
-  },
-  {
-    id: "c2",
-    name: "2005 Mercedes-Benz SL 500 owner",
-    date: "Dec 13, 2026",
-    rating: 5,
-    quote: "Professional and friendly service at very fair price.",
-    vehicle: "Service visit · Mission Viejo",
-  },
   {
     id: "c3",
     name: "2015 Mercedes-Benz C 300 owner",
@@ -40,7 +25,6 @@ export const CARFAX_REVIEWS = [
     rating: 5,
     quote:
       "Total pros with no luxury hype. Great service and my car was ready quickly. This is my go-to MZB service center.",
-    vehicle: "Service visit · Mission Viejo",
   },
   {
     id: "c4",
@@ -49,6 +33,5 @@ export const CARFAX_REVIEWS = [
     rating: 5,
     quote:
       "Elite provides excellent service with a strong attention to detail. All my concerns were addressed promptly and future ones were noted for my information.",
-    vehicle: "Service visit · Mission Viejo",
   },
 ];
