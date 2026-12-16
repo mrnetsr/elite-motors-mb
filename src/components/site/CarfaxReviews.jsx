@@ -15,7 +15,7 @@ export default function CarfaxReviews() {
             5/5
           </span>
           <p className="text-[13px] leading-snug text-muted-foreground">
-            across <span className="font-medium text-foreground">129</span> Carfax reviews
+            across <span className="font-medium text-foreground">132</span> Carfax reviews
           </p>
         </div>
 

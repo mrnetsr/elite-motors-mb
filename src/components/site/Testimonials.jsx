@@ -7,31 +7,33 @@ const GOOGLE_REVIEWS_URL =
 const REVIEWS = [
   {
     id: "01",
-    quote:
-      "The dealer quoted me $1,850 for brakes and rotors. Elite did the same job with OEM parts for about half, and walked me through the worn pads before anything was ordered.",
-    name: "Dana R.",
-    vehicle: "2019 GLC 300",
+    source: "Carfax",
+    date: "Dec 13, 2026",
+    vehicle: "2016 Mercedes-Benz E 350",
+    quote: "Great service, cheaper than the dealer.",
   },
   {
     id: "02",
-    quote:
-      "Third Mercedes I have brought here. They tell me what can wait and what cannot, which no dealership has ever done for me. Straight answers, no upsell.",
-    name: "Peter L.",
-    vehicle: "2022 E 450",
+    source: "Carfax",
+    date: "Dec 13, 2026",
+    vehicle: "2005 Mercedes-Benz SL 500",
+    quote: "Professional and friendly service at very fair price.",
   },
   {
     id: "03",
+    source: "Carfax",
+    date: "Dec 11, 2026",
+    vehicle: "2015 Mercedes-Benz C 300",
     quote:
-      "Called about an intermittent check engine light and got a straight answer from the owner that afternoon. Booked the next morning, loaner was waiting when I arrived.",
-    name: "Alexis M.",
-    vehicle: "2018 C 300",
+      "Total pros with no luxury hype. Great service and my car was ready quickly. This is my go-to MZB service center.",
   },
   {
     id: "04",
+    source: "Carfax",
+    date: "Nov 14, 2026",
+    vehicle: "1986 Mercedes-Benz 560 SL",
     quote:
-      "Service B done properly and stamped in the book, so my factory warranty stayed intact. Half of what the dealer wanted, and the car drives better than when I bought it.",
-    name: "Ron K.",
-    vehicle: "2021 GLE 350",
+      "Elite provides excellent service with a strong attention to detail. All my concerns were addressed promptly and future ones were noted for my information.",
   },
 ];
 
@@ -70,25 +72,29 @@ export default function Testimonials() {
               key={review.id}
               className="relative flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-secondary/50 p-6"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute right-5 top-4 font-mono text-[11px] tracking-[0.2em] text-primary/50"
-              >
-                {review.id}
-              </span>
-              <blockquote className="text-[14.5px] leading-relaxed text-foreground/85">
+              <div className="flex items-center justify-between gap-4">
+                <span className="rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-primary">
+                  {review.source}
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  {review.date}
+                </span>
+              </div>
+
+              <blockquote className="mt-4 text-[14.5px] leading-relaxed text-foreground/85">
                 “{review.quote}”
               </blockquote>
+
               <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-4">
                 <span
                   aria-hidden="true"
                   className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card font-mono text-[11px] text-primary"
                 >
-                  {review.name.charAt(0)}
+                  {review.id}
                 </span>
                 <span className="text-xs">
-                  <span className="block font-medium text-foreground">{review.name}</span>
-                  <span className="block text-muted-foreground">{review.vehicle}</span>
+                  <span className="block font-medium text-foreground">{review.vehicle}</span>
+                  <span className="block text-muted-foreground">Verified service</span>
                 </span>
               </figcaption>
             </figure>
