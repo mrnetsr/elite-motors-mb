@@ -1,26 +1,40 @@
-export const REVIEWS = [
+export const GOOGLE_REVIEWS = [
   {
-    id: "r1",
+    id: "g1",
+    name: "Mark Zanides",
+    date: "a month ago",
+    rating: 5,
+    quote: "",
+  },
+  {
+    id: "g2",
+    name: "Maggie Heshmati",
+    date: "2 months ago",
+    rating: 5,
+    quote: "",
+  },
+];
+
+export const CARFAX_REVIEWS = [
+  {
+    id: "c1",
     name: "2016 Mercedes-Benz E 350 owner",
-    source: "Carfax",
     date: "Dec 13, 2026",
     rating: 5,
     quote: "Great service, cheaper than the dealer.",
     vehicle: "Service visit · Mission Viejo",
   },
   {
-    id: "r2",
+    id: "c2",
     name: "2005 Mercedes-Benz SL 500 owner",
-    source: "Carfax",
     date: "Dec 13, 2026",
     rating: 5,
     quote: "Professional and friendly service at very fair price.",
     vehicle: "Service visit · Mission Viejo",
   },
   {
-    id: "r3",
+    id: "c3",
     name: "2015 Mercedes-Benz C 300 owner",
-    source: "Carfax",
     date: "Dec 11, 2026",
     rating: 5,
     quote:
@@ -28,9 +42,8 @@ export const REVIEWS = [
     vehicle: "Service visit · Mission Viejo",
   },
   {
-    id: "r4",
+    id: "c4",
     name: "1986 Mercedes-Benz 560 SL owner",
-    source: "Carfax",
     date: "Nov 14, 2026",
     rating: 5,
     quote:
