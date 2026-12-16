@@ -15,7 +15,7 @@ const HOURS = [
 
 const LINKS = [
   { label: "Services", href: "#services" },
-  { label: "Why Elite", href: "#why-elite" },
+  { label: "Reviews", href: "#reviews" },
   { label: "Reviews", href: "#reviews" },
   { label: "Book Service", href: "#booking" },
 ];
