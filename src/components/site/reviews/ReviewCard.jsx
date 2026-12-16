@@ -5,7 +5,7 @@ export default function ReviewCard({ review }) {
     <article className="rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <p className="text-[15px] font-medium text-foreground">{review.name}</p>
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <span className="font-mono text-[12px] uppercase tracking-[0.12em] text-muted-foreground">
           {review.date}
         </span>
       </div>

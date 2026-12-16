@@ -26,7 +26,7 @@ export default function Testimonials() {
               5.0
             </span>
             <Stars />
-            <span className="text-[13px] text-muted-foreground group-hover:underline">
+            <span className="text-[15px] text-muted-foreground group-hover:underline">
               46 Google reviews
             </span>
           </a>
@@ -35,7 +35,7 @@ export default function Testimonials() {
             href={GOOGLE_REVIEWS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[12.5px] font-medium text-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="group inline-flex items-center gap-2 text-[14.5px] font-medium text-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             <Star className="h-3.5 w-3.5 fill-primary text-primary" aria-hidden="true" />
             Leave a Google review
@@ -56,7 +56,7 @@ export default function Testimonials() {
           <span className="font-mono text-[1.55rem] font-medium leading-none tracking-tight text-primary">
             5/5
           </span>
-          <p className="text-[13px] leading-snug text-muted-foreground">
+          <p className="text-[15px] leading-snug text-muted-foreground">
             across <span className="font-medium text-foreground">132</span> Carfax reviews
           </p>
         </div>
