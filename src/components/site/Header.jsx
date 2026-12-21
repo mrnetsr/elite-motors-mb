@@ -70,8 +70,8 @@ export default function Header() {
                 className="inline-flex flex-col items-center rounded-full bg-background px-3.5 py-1.5 text-center text-primary"
               >
                 <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.06em]">
-                  Call to Schedule
-                </span>
+                  Call for Estimate
+                  </span>
                 <span className="font-mono text-[12px] font-bold leading-tight">(949) 768-7058</span>
               </a>
               <Link
