@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Image } from "@/components/ui/image";
 
 const LOGO =
-  "https://base44.app/api/apps/6afb995f762d71e4f1d5cfa4/files/mp/public/6afb995f762d71e4f1d5cfa4/eda91a2e4_elite-motors-logo.png";
+  "https://base44.app/api/apps/6afb995f762d71e4f1d5cfa4/files/mp/public/6afb995f762d71e4f1d5cfa4/a4ea22b8c41f432a9131ff03c0697e74_elite-motors-logo.png";
 
 const NAV = [
   { label: "Home", to: "/" },
@@ -39,7 +39,7 @@ export default function Header() {
             src={LOGO}
             alt="Elite Motors Inc."
             fittingType="fit"
-            className="h-12 w-auto max-w-[120px] mix-blend-screen lg:h-[4.5rem] lg:max-w-none"
+            className="h-12 w-auto max-w-[120px] lg:h-[4.5rem] lg:max-w-none"
           />
         </Link>
 
