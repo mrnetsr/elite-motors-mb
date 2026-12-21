@@ -34,13 +34,13 @@ export default function Header() {
           scrolled && "shadow-sm"
         )}
       >
-        <div className="elite-container flex h-24 items-center justify-between gap-4 lg:h-36">
+        <div className="elite-container flex h-28 items-center justify-between gap-4 lg:h-[10.5rem]">
           <Link to="/" aria-label="Elite Motors Inc. home" className="flex flex-none items-center">
             <Image
               src={LOGO}
               alt="Elite Motors Inc."
               fittingType="fit"
-              className="h-20 w-auto lg:h-[7.5rem]"
+              className="h-24 w-auto lg:h-[8.5rem]"
             />
           </Link>
 
@@ -98,7 +98,7 @@ export default function Header() {
 
       <div className="hidden border-b border-border bg-background lg:block">
         <nav
-          className="elite-container flex items-center justify-center gap-9 py-3.5"
+          className="elite-container flex items-center justify-center gap-14 py-3.5"
           aria-label="Primary"
         >
           {NAV.map((item) => (
