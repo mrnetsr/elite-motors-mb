@@ -33,32 +33,39 @@ export default function Header() {
         scrolled && "shadow-sm"
       )}
     >
-      <div className="elite-container flex h-24 items-center justify-between gap-5 lg:h-28 lg:gap-6">
-        <Link to="/" aria-label="Elite Motors Inc. home" className="flex flex-none items-center">
+      <div className="elite-container grid h-24 grid-cols-[auto_1fr] items-center gap-3 lg:h-32 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+        <nav
+          className="order-2 hidden items-center gap-7 justify-self-start lg:order-1 lg:flex xl:gap-9"
+          aria-label="Primary"
+        >
+          {NAV.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              activeOptions={{ exact: item.to === "/" }}
+              className="text-[15px] font-bold text-white transition-colors lg:text-[16px]"
+              activeProps={{ className: "underline decoration-2 underline-offset-8" }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <Link
+          to="/"
+          aria-label="Elite Motors Inc. home"
+          className="order-1 flex flex-none items-center justify-self-start lg:order-2 lg:justify-self-center"
+        >
           <Image
             src={LOGO}
             alt="Elite Motors Inc."
             fittingType="fit"
-            className="h-12 w-auto max-w-[120px] lg:h-[4.5rem] lg:max-w-none"
+            className="h-16 w-auto lg:h-[6.5rem]"
           />
         </Link>
 
-        <div className="flex items-center gap-3 lg:gap-7 xl:gap-9">
-          <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: item.to === "/" }}
-                className="text-[15px] font-bold text-white transition-colors lg:text-[16px]"
-                activeProps={{ className: "underline decoration-2 underline-offset-8" }}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="hidden flex-col items-end gap-1.5 text-right lg:flex">
+        <div className="order-3 flex items-center justify-end gap-3 justify-self-end lg:gap-6">
+          <div className="hidden flex-col items-center gap-1.5 text-center lg:flex">
             <p className="max-w-[30ch] text-[11px] font-semibold uppercase leading-[1.25] tracking-[0.06em] text-white/85">
               To Schedule Service or get an Estimate, Call Us Directly
             </p>
@@ -77,7 +84,7 @@ export default function Header() {
             </Link>
           </div>
 
-          <div className="flex flex-col items-end gap-1.5 lg:hidden">
+          <div className="flex flex-col items-center gap-1.5 lg:hidden">
             <a
               href="tel:+19497687058"
               className="inline-flex flex-col items-center rounded-full bg-background px-3.5 py-1.5 text-center text-primary"
