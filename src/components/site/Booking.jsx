@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Phone } from "lucide-react";
-import { useServerFn } from "@tanstack/react-start";
-import { submitServiceRequest } from "@/lib/server-fns";
 import { cn } from "@/lib/utils";
 import { STEPS } from "./booking/options";
 import { isUnavailable } from "./booking/dates";
@@ -48,7 +46,6 @@ export default function Booking({ presetService, presetToken }) {
   const [error, setError] = useState("");
   const [minDate, setMinDate] = useState("");
   const cardRef = useRef(null);
-  const submitRequest = useServerFn(submitServiceRequest);
 
   const revealCard = () => {
     const card = cardRef.current;
@@ -101,8 +98,10 @@ export default function Booking({ presetService, presetToken }) {
     setSubmitting(true);
     setError("");
     try {
-      await submitRequest({
-        data: {
+      const response = await fetch("/api/public-routes/service-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           customer_name: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
@@ -115,8 +114,9 @@ export default function Booking({ presetService, presetToken }) {
           preferred_time: form.time,
           loaner_requested: form.loaner,
           notes: form.notes.trim(),
-        },
+        }),
       });
+      if (!response.ok) throw new Error("Request failed");
       setSubmitted(true);
       revealCard();
     } catch {

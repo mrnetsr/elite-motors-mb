@@ -39,18 +39,18 @@ export default function Header() {
             src={LOGO}
             alt="Elite Motors Inc."
             fittingType="fit"
-            className="h-14 w-auto mix-blend-screen lg:h-[4.5rem]"
+            className="h-12 w-auto max-w-[120px] mix-blend-screen lg:h-[4.5rem] lg:max-w-none"
           />
         </Link>
 
-        <div className="flex items-center gap-5 lg:gap-7 xl:gap-9">
+        <div className="flex items-center gap-3 lg:gap-7 xl:gap-9">
           <nav className="hidden items-center gap-7 lg:flex xl:gap-9" aria-label="Primary">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className="text-[15px] font-bold text-primary-foreground transition-colors lg:text-[16px]"
+                className="text-[15px] font-bold text-white transition-colors lg:text-[16px]"
                 activeProps={{ className: "underline decoration-2 underline-offset-8" }}
               >
                 {item.label}
@@ -58,21 +58,42 @@ export default function Header() {
             ))}
           </nav>
 
-          <Link
-            to="/"
-            hash="start-request"
-            className="hidden rounded-full bg-background px-6 py-3.5 text-[15px] font-semibold tracking-wide text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background sm:inline-flex lg:px-7 lg:text-[16px]"
-          >
-            Schedule Service
-          </Link>
+          <div className="hidden flex-col items-end gap-1.5 text-right lg:flex">
+            <p className="max-w-[30ch] text-[11px] font-semibold uppercase leading-[1.25] tracking-[0.06em] text-white/85">
+              To Schedule Service or get an Estimate, Call Us Directly
+            </p>
+            <a
+              href="tel:+19497687058"
+              className="inline-flex items-center gap-2 font-mono text-[19px] font-bold leading-none text-white transition-opacity hover:opacity-80"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              (949) 768-7058
+            </a>
+            <Link
+              to="/service-request"
+              className="mt-0.5 inline-flex items-center rounded-full bg-background px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+            >
+              Request Service Online
+            </Link>
+          </div>
 
-          <a
-            href="tel:+19497687058"
-            className="hidden items-center gap-2.5 font-mono text-[17px] tracking-wide text-primary-foreground/85 transition-colors hover:text-primary-foreground xl:flex"
-          >
-            <Phone className="h-5 w-5" aria-hidden="true" />
-            (949) 768-7058
-          </a>
+          <div className="flex flex-col items-end gap-1.5 lg:hidden">
+            <a
+              href="tel:+19497687058"
+              className="inline-flex flex-col items-center rounded-full bg-background px-3.5 py-1.5 text-center text-primary"
+            >
+              <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.06em]">
+                Call to Schedule
+              </span>
+              <span className="font-mono text-[12px] font-bold leading-tight">(949) 768-7058</span>
+            </a>
+            <Link
+              to="/service-request"
+              className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white underline decoration-1 underline-offset-4"
+            >
+              Schedule Service
+            </Link>
+          </div>
 
           <button
             type="button"
@@ -96,7 +117,7 @@ export default function Header() {
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
                 onClick={() => setOpen(false)}
-                className="border-b border-primary-foreground/15 py-3 text-sm font-bold text-primary-foreground"
+                className="border-b border-primary-foreground/15 py-3 text-sm font-bold text-white"
                 activeProps={{ className: "underline decoration-2 underline-offset-4" }}
               >
                 {item.label}
@@ -104,13 +125,12 @@ export default function Header() {
             ))}
             <a
               href="tel:+19497687058"
-              className="py-4 font-mono text-base tracking-wide text-primary-foreground"
+              className="py-4 font-mono text-base tracking-wide text-white"
             >
               (949) 768-7058
             </a>
             <Link
-              to="/"
-              hash="start-request"
+              to="/service-request"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center rounded-full bg-background px-5 py-3 text-sm font-semibold text-primary"
             >
