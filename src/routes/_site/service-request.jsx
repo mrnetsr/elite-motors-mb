@@ -16,5 +16,5 @@ export const Route = createFileRoute("/_site/service-request")({
 });
 
 function ServiceRequestPage() {
-  return <Booking />;
+  return <Booking showPhotos={false} />;
 }

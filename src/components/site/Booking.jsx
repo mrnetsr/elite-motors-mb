@@ -38,7 +38,7 @@ function isStepValid(step, form, minDate) {
   );
 }
 
-export default function Booking({ presetService, presetToken }) {
+export default function Booking({ presetService, presetToken, showPhotos = true }) {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
@@ -148,7 +148,7 @@ export default function Booking({ presetService, presetToken }) {
         }}
       />
       <div className="elite-container relative">
-        <ShopPhotos />
+        {showPhotos && <ShopPhotos />}
         <span
           id="start-request"
           aria-hidden="true"

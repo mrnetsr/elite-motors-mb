@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Image } from "@/components/ui/image";
@@ -18,6 +18,8 @@ const NAV = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const sticky = pathname !== "/service-request";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -27,20 +29,20 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className={cn("z-50 w-full", sticky ? "sticky top-0" : "relative")}>
       <div
         className={cn(
           "site-header w-full transition-shadow duration-300",
           scrolled && "shadow-sm"
         )}
       >
-        <div className="elite-container flex h-40 items-center justify-between gap-4 lg:h-[19rem]">
+        <div className="elite-container flex h-36 items-center justify-between gap-4 lg:h-[18.5rem]">
           <Link to="/" aria-label="Elite Motors Inc. home" className="flex flex-none items-center">
             <Image
               src={LOGO}
               alt="Elite Motors Inc."
               fittingType="fit"
-              className="h-32 w-auto lg:h-[17rem]"
+              className="h-32 w-32 lg:h-[17rem] lg:w-[17rem]"
             />
           </Link>
 
