@@ -45,7 +45,7 @@ export default function Header() {
           </Link>
 
           <div className="flex items-center gap-3 lg:gap-6">
-            <div className="hidden flex-col items-center gap-1.5 text-center lg:flex">
+            <div className="hidden flex-col items-center gap-3 text-center lg:flex">
               <p className="max-w-[30ch] text-[11px] font-semibold uppercase leading-[1.25] tracking-[0.06em] text-white/85">
                 To Schedule Service or get an Estimate, Call Us Directly
               </p>
@@ -58,7 +58,7 @@ export default function Header() {
               </a>
               <Link
                 to="/service-request"
-                className="mt-0.5 inline-flex items-center rounded-full bg-background px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+                className="inline-flex items-center rounded-full bg-background px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
               >
                 Request Service Online
               </Link>
