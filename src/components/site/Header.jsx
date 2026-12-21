@@ -27,15 +27,78 @@ export default function Header() {
   }, []);
 
   return (
-    <header
-      className={cn(
-        "site-header sticky top-0 z-50 w-full transition-shadow duration-300",
-        scrolled && "shadow-sm"
-      )}
-    >
-      <div className="elite-container grid h-24 grid-cols-[auto_1fr] items-center gap-3 lg:h-32 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+    <header className="sticky top-0 z-50 w-full">
+      <div
+        className={cn(
+          "site-header w-full transition-shadow duration-300",
+          scrolled && "shadow-sm"
+        )}
+      >
+        <div className="elite-container flex h-24 items-center justify-between gap-4 lg:h-36">
+          <Link to="/" aria-label="Elite Motors Inc. home" className="flex flex-none items-center">
+            <Image
+              src={LOGO}
+              alt="Elite Motors Inc."
+              fittingType="fit"
+              className="h-20 w-auto lg:h-[7.5rem]"
+            />
+          </Link>
+
+          <div className="flex items-center gap-3 lg:gap-6">
+            <div className="hidden flex-col items-center gap-1.5 text-center lg:flex">
+              <p className="max-w-[30ch] text-[11px] font-semibold uppercase leading-[1.25] tracking-[0.06em] text-white/85">
+                To Schedule Service or get an Estimate, Call Us Directly
+              </p>
+              <a
+                href="tel:+19497687058"
+                className="inline-flex items-center gap-2 font-mono text-[19px] font-bold leading-none text-white transition-opacity hover:opacity-80"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                (949) 768-7058
+              </a>
+              <Link
+                to="/service-request"
+                className="mt-0.5 inline-flex items-center rounded-full bg-background px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+              >
+                Request Service Online
+              </Link>
+            </div>
+
+            <div className="flex flex-col items-center gap-1.5 lg:hidden">
+              <a
+                href="tel:+19497687058"
+                className="inline-flex flex-col items-center rounded-full bg-background px-3.5 py-1.5 text-center text-primary"
+              >
+                <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.06em]">
+                  Call to Schedule
+                </span>
+                <span className="font-mono text-[12px] font-bold leading-tight">(949) 768-7058</span>
+              </a>
+              <Link
+                to="/service-request"
+                className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white underline decoration-1 underline-offset-4"
+              >
+                Schedule Service
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/40 text-white transition-colors hover:border-white lg:hidden"
+            >
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="hidden border-b border-border bg-background lg:block">
         <nav
-          className="order-2 hidden items-center gap-7 justify-self-start lg:order-1 lg:flex xl:gap-9"
+          className="elite-container flex items-center justify-center gap-9 py-3.5"
           aria-label="Primary"
         >
           {NAV.map((item) => (
@@ -43,76 +106,13 @@ export default function Header() {
               key={item.to}
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
-              className="text-[15px] font-bold text-white transition-colors lg:text-[16px]"
-              activeProps={{ className: "underline decoration-2 underline-offset-8" }}
+              className="text-[15px] font-bold text-foreground transition-colors hover:text-primary"
+              activeProps={{ className: "text-primary underline decoration-2 underline-offset-8" }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
-
-        <Link
-          to="/"
-          aria-label="Elite Motors Inc. home"
-          className="order-1 flex flex-none items-center justify-self-start lg:order-2 lg:justify-self-center"
-        >
-          <Image
-            src={LOGO}
-            alt="Elite Motors Inc."
-            fittingType="fit"
-            className="h-16 w-auto lg:h-[6.5rem]"
-          />
-        </Link>
-
-        <div className="order-3 flex items-center justify-end gap-3 justify-self-end lg:gap-6">
-          <div className="hidden flex-col items-center gap-1.5 text-center lg:flex">
-            <p className="max-w-[30ch] text-[11px] font-semibold uppercase leading-[1.25] tracking-[0.06em] text-white/85">
-              To Schedule Service or get an Estimate, Call Us Directly
-            </p>
-            <a
-              href="tel:+19497687058"
-              className="inline-flex items-center gap-2 font-mono text-[19px] font-bold leading-none text-white transition-opacity hover:opacity-80"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              (949) 768-7058
-            </a>
-            <Link
-              to="/service-request"
-              className="mt-0.5 inline-flex items-center rounded-full bg-background px-5 py-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-primary transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
-            >
-              Request Service Online
-            </Link>
-          </div>
-
-          <div className="flex flex-col items-center gap-1.5 lg:hidden">
-            <a
-              href="tel:+19497687058"
-              className="inline-flex flex-col items-center rounded-full bg-background px-3.5 py-1.5 text-center text-primary"
-            >
-              <span className="text-[10px] font-bold uppercase leading-tight tracking-[0.06em]">
-                Call to Schedule
-              </span>
-              <span className="font-mono text-[12px] font-bold leading-tight">(949) 768-7058</span>
-            </a>
-            <Link
-              to="/service-request"
-              className="text-[11px] font-semibold uppercase tracking-[0.08em] text-white underline decoration-1 underline-offset-4"
-            >
-              Schedule Service
-            </Link>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-primary-foreground/40 text-primary-foreground transition-colors hover:border-primary-foreground lg:hidden"
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
-        </div>
       </div>
 
       {open && (
