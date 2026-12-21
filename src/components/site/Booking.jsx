@@ -152,7 +152,7 @@ export default function Booking({ presetService, presetToken }) {
         <span
           id="start-request"
           aria-hidden="true"
-          className="block scroll-mt-28 lg:scroll-mt-[14rem]"
+          className="block scroll-mt-40 lg:scroll-mt-[22rem]"
         />
         <div className="max-w-[54ch]">
           <span className="eyebrow">Schedule Service</span>

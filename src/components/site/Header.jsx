@@ -34,13 +34,13 @@ export default function Header() {
           scrolled && "shadow-sm"
         )}
       >
-        <div className="elite-container flex h-28 items-center justify-between gap-4 lg:h-[10.5rem]">
+        <div className="elite-container flex h-40 items-center justify-between gap-4 lg:h-[19rem]">
           <Link to="/" aria-label="Elite Motors Inc. home" className="flex flex-none items-center">
             <Image
               src={LOGO}
               alt="Elite Motors Inc."
               fittingType="fit"
-              className="h-24 w-auto lg:h-[8.5rem]"
+              className="h-32 w-auto lg:h-[17rem]"
             />
           </Link>
 
