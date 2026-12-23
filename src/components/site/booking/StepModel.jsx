@@ -1,8 +1,16 @@
+import { useRef } from "react";
 import ChoiceGrid from "./ChoiceGrid";
 import TextField from "./TextField";
 import { MODELS } from "./options";
 
 export default function StepModel({ form, update }) {
+  const yearRef = useRef(null);
+
+  const selectModel = (model) => {
+    update({ model });
+    yearRef.current?.focus();
+  };
+
   return (
     <div>
       <h3 className="font-heading text-lg font-semibold tracking-tight text-foreground">
@@ -18,7 +26,7 @@ export default function StepModel({ form, update }) {
           <ChoiceGrid
             options={MODELS}
             value={form.model}
-            onChange={(model) => update({ model })}
+            onChange={selectModel}
             className="mt-2 grid-cols-1"
           />
         </div>
@@ -29,6 +37,7 @@ export default function StepModel({ form, update }) {
           </label>
           <TextField
             id="model-year"
+            inputRef={yearRef}
             value={form.year}
             onChange={(year) => update({ year })}
             digits

@@ -25,6 +25,7 @@ export default function TextField({
   maxLength,
   className,
   rows,
+  inputRef,
   ...rest
 }) {
   const ref = useRef(null);
@@ -50,7 +51,10 @@ export default function TextField({
 
   return (
     <Element
-      ref={ref}
+      ref={(node) => {
+        ref.current = node;
+        if (inputRef) inputRef.current = node;
+      }}
       id={id}
       name={id}
       {...(rows ? { rows } : { type: "text", autoComplete: "off" })}
