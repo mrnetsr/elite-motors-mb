@@ -2,7 +2,8 @@ import ChoiceGrid from "./ChoiceGrid";
 import { SERVICES } from "./options";
 
 export default function StepService({ value, onChange }) {
-  const options = value && !SERVICES.includes(value) ? [value, ...SERVICES] : SERVICES;
+  const extra = value.filter((item) => !SERVICES.includes(item));
+  const options = [...extra, ...SERVICES];
 
   return (
     <div>
@@ -10,9 +11,11 @@ export default function StepService({ value, onChange }) {
         What do you need done?
       </h3>
       <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-        Not sure yet? Pick the closest match and we will sort out the details with you.
+        Select everything that applies. Not sure yet? Pick the closest match and we will sort out
+        the details with you.
       </p>
       <ChoiceGrid
+        multiple
         options={options}
         value={value}
         onChange={onChange}

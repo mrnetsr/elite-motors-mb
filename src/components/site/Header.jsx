@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Menu, Phone, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Image } from "@/components/ui/image";
@@ -18,8 +18,6 @@ const NAV = [
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const sticky = pathname !== "/service-request";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -29,7 +27,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={cn("z-50 w-full", sticky ? "sticky top-0" : "relative")}>
+    <header className="relative z-50 w-full">
       <div
         className={cn(
           "site-header w-full transition-shadow duration-300",

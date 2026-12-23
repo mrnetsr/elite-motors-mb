@@ -15,7 +15,7 @@ const EMPTY_FORM = {
   year: "",
   mileage: "",
   vin: "",
-  service: "",
+  service: [],
   date: "",
   time: "",
   loaner: false,
@@ -27,7 +27,7 @@ const EMPTY_FORM = {
 
 function isStepValid(step, form, minDate) {
   if (step === 0) return Boolean(form.model) && form.year.trim().length === 4;
-  if (step === 1) return Boolean(form.service);
+  if (step === 1) return form.service.length > 0;
   if (step === 2) {
     return Boolean(form.date && form.time) && !isUnavailable(form.date, minDate);
   }
@@ -64,7 +64,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
 
   useEffect(() => {
     if (!presetService) return;
-    setForm((prev) => ({ ...prev, service: presetService }));
+    setForm((prev) => ({ ...prev, service: [presetService] }));
     setSubmitted(false);
     setError("");
     setStep(0);
@@ -81,12 +81,13 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
             ? "Choose a weekday drop-off date and a time window to continue."
             : step === 0
               ? "Select your model and enter the four-digit model year to continue."
-              : "Pick an option above to continue."
+              : "Select at least one service above to continue."
       );
       return;
     }
     setError("");
     setStep((prev) => Math.min(prev + 1, STEPS.length - 1));
+    cardRef.current?.focus({ preventScroll: true });
     revealCard();
   };
 
@@ -109,7 +110,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
           model_year: form.year.trim(),
           mileage: form.mileage.trim(),
           vin: form.vin.trim(),
-          service: form.service,
+          service: form.service.join(", "),
           preferred_date: form.date,
           preferred_time: form.time,
           loaner_requested: form.loaner,
@@ -152,7 +153,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
         <span
           id="start-request"
           aria-hidden="true"
-          className="block scroll-mt-40 lg:scroll-mt-[22rem]"
+          className="block scroll-mt-24 lg:scroll-mt-28"
         />
         <div className="max-w-[54ch]">
           <span className="eyebrow">Schedule Service</span>
@@ -167,7 +168,8 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
 
         <div
           ref={cardRef}
-          className="mt-10 scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
+          tabIndex={-1}
+          className="mt-10 scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-card shadow-sm focus:outline-none"
         >
           {submitted ? (
             <div className="p-7 sm:p-10">
@@ -178,7 +180,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
                 Request received{form.name ? `, ${form.name.split(" ")[0]}` : ""}.
               </h3>
               <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-muted-foreground">
-                We have your {form.model} and the {form.service} request for{" "}
+                We have your {form.model} and the {form.service.join(", ")} request for{" "}
                 {form.date || "your preferred date"}
                 {form.time ? `, ${form.time}` : ""}. Expect a call or email within one business
                 day to confirm pricing and drop-off.

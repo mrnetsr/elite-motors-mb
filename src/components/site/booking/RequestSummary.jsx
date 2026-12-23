@@ -11,7 +11,7 @@ const ROWS = [
 export default function RequestSummary({ form }) {
   const values = {
     model: [form.year, form.model].filter(Boolean).join(" "),
-    service: form.service,
+    service: Array.isArray(form.service) ? form.service.join(", ") : form.service,
     date: formatDate(form.date),
     time: form.time,
   };

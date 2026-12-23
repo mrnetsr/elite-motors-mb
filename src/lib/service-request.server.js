@@ -11,7 +11,7 @@ export const requestSchema = z.object({
   model_year: z.string().trim().max(10).default(""),
   mileage: z.string().trim().max(40).default(""),
   vin: z.string().trim().max(40).default(""),
-  service: z.string().trim().min(1).max(120),
+  service: z.string().trim().min(1).max(400),
   preferred_date: z.string().trim().max(20).default(""),
   preferred_time: z.string().trim().max(40).default(""),
   loaner_requested: z.boolean().default(false),

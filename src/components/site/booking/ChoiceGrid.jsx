@@ -1,16 +1,32 @@
 import { cn } from "@/lib/utils";
 
-export default function ChoiceGrid({ options, value, onChange, className }) {
+export default function ChoiceGrid({ options, value, onChange, className, multiple = false }) {
+  const selectedValues = multiple ? value || [] : null;
+  const isSelected = (label) =>
+    multiple ? selectedValues.includes(label) : value === label;
+
+  const toggle = (label) => {
+    if (!multiple) {
+      onChange(label);
+      return;
+    }
+    onChange(
+      selectedValues.includes(label)
+        ? selectedValues.filter((item) => item !== label)
+        : [...selectedValues, label]
+    );
+  };
+
   return (
     <div className={cn("grid gap-2", className)}>
       {options.map((option) => {
         const item = typeof option === "string" ? { label: option } : option;
-        const selected = value === item.label;
+        const selected = isSelected(item.label);
         return (
           <button
             key={item.label}
             type="button"
-            onClick={() => onChange(item.label)}
+            onClick={() => toggle(item.label)}
             aria-pressed={selected}
             className={cn(
               "rounded-lg border px-3.5 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
