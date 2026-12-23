@@ -17,10 +17,14 @@ export const Route = createFileRoute("/api/public-routes/service-request")({
 
         const parsed = requestSchema.safeParse(body);
         if (!parsed.success) {
-          return Response.json({ error: "Please check the details and try again." }, { status: 400 });
+          return Response.json(
+            { error: "Please check the details and try again." },
+            { status: 400 }
+          );
         }
 
-        const result = await createServiceRequest(context.getBase44(), parsed.data);
+        const env = context?.cloudflare?.env || context?.env;
+        const result = await createServiceRequest(env, parsed.data);
         return Response.json(result);
       },
     },
