@@ -12,13 +12,13 @@ const LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="mt-auto bg-foreground text-background">
+    <footer className="mt-auto bg-ink text-foreground">
       <div className="elite-container grid gap-8 py-12 md:grid-cols-3 md:gap-10">
         <div>
-          <p className="font-heading text-lg font-semibold tracking-tight text-background">
+          <p className="font-heading text-lg font-semibold tracking-tight text-foreground">
             Elite Motors Inc.
           </p>
-          <p className="mt-2 max-w-[34ch] text-[13px] leading-relaxed text-background/60">
+          <p className="mt-2 max-w-[34ch] text-[13px] leading-relaxed text-foreground/65">
             Independent Mercedes-Benz service in Mission Viejo. Factory-level diagnostics,
             genuine-spec parts, and your service book stamped.
           </p>
@@ -26,12 +26,12 @@ export default function Footer() {
 
         <div>
           <div className="flex items-center gap-2.5">
-            <MapPin className="h-4 w-4 flex-none text-background/70" aria-hidden="true" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-background/45">
+            <MapPin className="h-4 w-4 flex-none text-foreground/55" aria-hidden="true" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/55">
               Address
             </span>
           </div>
-          <p className="mt-2 text-[13px] leading-relaxed text-background/80">
+          <p className="mt-2 text-[13px] leading-relaxed text-foreground/80">
             {ADDRESS_LINES.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -39,10 +39,10 @@ export default function Footer() {
             ))}
           </p>
           <div className="mt-4 flex items-center gap-2.5">
-            <Phone className="h-4 w-4 flex-none text-background/70" aria-hidden="true" />
+            <Phone className="h-4 w-4 flex-none text-primary" aria-hidden="true" />
             <a
               href={PHONE_HREF}
-              className="font-mono text-[13px] tracking-wide text-background/80 underline-offset-4 transition-colors hover:text-background hover:underline"
+              className="font-mono text-[13px] tracking-wide text-foreground/80 underline-offset-4 transition-colors hover:text-primary hover:underline"
             >
               {PHONE_DISPLAY}
             </a>
@@ -50,14 +50,14 @@ export default function Footer() {
         </div>
 
         <div>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-background/45">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/55">
             Hours
           </span>
           <dl className="mt-2 space-y-1">
             {HOURS.map((row) => (
               <div key={row.day} className="flex gap-4 text-[13px]">
-                <dt className="w-[120px] text-background/55">{row.day}</dt>
-                <dd className={row.time === "Closed" ? "text-background/40" : "text-background/80"}>
+                <dt className="w-[120px] text-foreground/60">{row.day}</dt>
+                <dd className={row.time === "Closed" ? "text-foreground/45" : "text-foreground/80"}>
                   {row.time}
                 </dd>
               </div>
@@ -66,9 +66,9 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-background/15">
+      <div className="border-t border-border">
         <div className="elite-container flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-background/45">
+          <p className="text-xs text-foreground/55">
             © 2026 Elite Motors Inc. Independent Mercedes-Benz service · Mission Viejo, CA
           </p>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -76,7 +76,7 @@ export default function Footer() {
               <Link
                 key={link.to}
                 to={link.to}
-                className="text-xs font-medium text-background/60 transition-colors hover:text-background"
+                className="text-xs font-medium text-foreground/65 transition-colors hover:text-primary"
               >
                 {link.label}
               </Link>
