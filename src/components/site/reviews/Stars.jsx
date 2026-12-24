@@ -8,7 +8,8 @@ export default function Stars({ rating = 5, className = "h-3.5 w-3.5" }) {
         <Star
           key={i}
           aria-hidden="true"
-          className={cn(className, i < rating ? "fill-primary text-primary" : "text-border")}
+          strokeWidth={1.6}
+          className={cn(className, i < rating ? "fill-gold stroke-foreground" : "text-border")}
         />
       ))}
     </span>
