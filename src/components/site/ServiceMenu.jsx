@@ -134,6 +134,7 @@ export default function ServiceMenu() {
             <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
               Factory-level Mercedes care, priced upfront before a wrench turns.
             </h2>
+            <span className="title-rule" aria-hidden="true" />
           </div>
           <p className="max-w-[38ch] text-base leading-relaxed text-muted-foreground">
             Select a category to see what is included. Every job is quoted for your model
