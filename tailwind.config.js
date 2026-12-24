@@ -35,6 +35,8 @@ export default {
   				DEFAULT: 'hsl(var(--muted))',
   				foreground: 'hsl(var(--muted-foreground))'
   			},
+  			label: 'hsl(var(--label))',
+  			placeholder: 'hsl(var(--placeholder))',
   			accent: {
   				DEFAULT: 'hsl(var(--accent))',
   				foreground: 'hsl(var(--accent-foreground))'
@@ -47,6 +49,8 @@ export default {
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
   			royal: 'hsl(var(--royal))',
+  			ink: 'hsl(var(--ink) / <alpha-value>)',
+  			gold: 'hsl(var(--gold) / <alpha-value>)',
   			chart: {
   				'1': 'hsl(var(--chart-1))',
   				'2': 'hsl(var(--chart-2))',
@@ -69,6 +73,7 @@ export default {
   			heading: ['var(--font-heading)'],
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],
+  			ui: ['var(--font-ui)'],
   			mono: ['var(--font-mono)']
   		},
   		keyframes: {
