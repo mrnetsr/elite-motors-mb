@@ -27,6 +27,7 @@ function CarTipsPage() {
             <h1 className="mt-4 font-heading text-[clamp(1.95rem,3.4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
               Mercedes ownership notes from the shop floor.
             </h1>
+            <span className="title-rule" aria-hidden="true" />
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               The questions our service writers answer every week, written down. No upsells, no
               scare tactics, just what the interval actually means and when to book.
