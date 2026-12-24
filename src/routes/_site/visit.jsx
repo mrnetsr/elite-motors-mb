@@ -33,6 +33,7 @@ function VisitPage() {
           <h1 className="mt-4 max-w-[24ch] font-heading text-[clamp(1.95rem,3.4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
             Mission Viejo, serving all of South Orange County.
           </h1>
+          <span className="title-rule" aria-hidden="true" />
           <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-muted-foreground">
             Tucked off Via Fabricante, a few minutes from the 5 freeway. Drop-offs start at 7:30
             AM, and loaner availability is confirmed when we call to schedule your service.
@@ -98,7 +99,7 @@ function VisitPage() {
                 href={DIRECTIONS}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Get Directions
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
