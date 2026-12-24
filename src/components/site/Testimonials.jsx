@@ -14,6 +14,7 @@ export default function Testimonials() {
         <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
           Dealership work. Half the invoice.
         </h2>
+        <span className="title-rule" aria-hidden="true" />
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <a
@@ -37,7 +38,11 @@ export default function Testimonials() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 text-[14.5px] font-medium text-foreground transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            <Star className="h-3.5 w-3.5 fill-primary text-primary" aria-hidden="true" />
+            <Star
+              className="h-3.5 w-3.5 fill-gold stroke-foreground"
+              strokeWidth={1.6}
+              aria-hidden="true"
+            />
             Leave a Google review
             <ArrowUpRight
               className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
