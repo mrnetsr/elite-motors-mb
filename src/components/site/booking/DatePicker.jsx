@@ -78,7 +78,7 @@ export default function DatePicker({ id, value, minDate, onChange }) {
           <button
             type="button"
             aria-label="Open calendar"
-            className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-lg border border-border bg-card text-primary transition-colors hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-lg border border-input bg-card text-primary transition-colors hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
           </button>
