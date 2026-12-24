@@ -32,7 +32,7 @@ export default function ChoiceGrid({ options, value, onChange, className, multip
               "rounded-lg border px-3.5 py-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
               selected
                 ? "border-primary bg-primary/[0.08] text-foreground"
-                : "border-border bg-card text-foreground/80 hover:border-primary/50 hover:text-foreground"
+                : "border-input bg-card text-foreground hover:border-primary/50"
             )}
           >
             <span className="block text-[13px] font-medium">{item.label}</span>
