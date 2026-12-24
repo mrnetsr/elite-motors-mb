@@ -137,7 +137,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
   return (
     <section
       id="booking"
-      className="relative scroll-mt-20 overflow-hidden border-b border-border bg-secondary py-16 lg:py-24"
+      className="relative scroll-mt-20 overflow-hidden border-b border-border bg-background py-16 lg:py-24"
     >
       <span id="estimate" aria-hidden="true" className="block scroll-mt-20" />
       <div
@@ -145,7 +145,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(70% 90% at 82% 0%, rgba(37,99,235,0.10) 0%, rgba(37,99,235,0.03) 42%, rgba(255,255,255,0) 72%)",
+            "radial-gradient(70% 90% at 82% 0%, rgba(69,108,135,0.10) 0%, rgba(69,108,135,0.03) 42%, rgba(255,255,255,0) 72%)",
         }}
       />
       <div className="elite-container relative">
@@ -160,6 +160,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
           <h2 className="mt-4 font-heading text-[clamp(1.85rem,3.2vw,2.9rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-foreground">
             Send your Mercedes details in four steps—get a real estimate straight from our desk.
           </h2>
+          <span className="title-rule" aria-hidden="true" />
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Tell us the car and the service. A service writer or the owner comes back with a
             written estimate and confirms your appointment, usually the same business day.
@@ -188,7 +189,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <a
                   href="tel:+19497687058"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90"
                 >
                   <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   Call the shop
@@ -216,15 +217,15 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
                             "flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[10px]",
                             active && "border-primary bg-primary/10 text-primary",
                             done && "border-primary/40 bg-primary/[0.06] text-primary",
-                            !active && !done && "border-border text-muted-foreground"
+                            !active && !done && "border-input text-label"
                           )}
                         >
                           {done ? <Check className="h-3 w-3" aria-hidden="true" /> : index + 1}
                         </span>
                         <span
                           className={cn(
-                            "font-mono text-[10px] uppercase tracking-[0.16em]",
-                            active ? "text-foreground" : "text-muted-foreground"
+                            "font-mono text-[10px] font-medium uppercase tracking-[0.16em]",
+                            active ? "text-foreground" : "text-label"
                           )}
                         >
                           {label}
@@ -275,7 +276,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       Continue
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -285,7 +286,7 @@ export default function Booking({ presetService, presetToken, showPhotos = true 
                       type="button"
                       onClick={handleSubmit}
                       disabled={submitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       {submitting ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
