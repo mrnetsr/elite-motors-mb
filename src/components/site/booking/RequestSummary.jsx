@@ -25,12 +25,12 @@ export default function RequestSummary({ form }) {
             <div key={key} className="flex gap-3">
               <Icon className="mt-0.5 h-4 w-4 flex-none text-primary" aria-hidden="true" />
               <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-label">
                   {label}
                 </dt>
                 <dd className="mt-1 break-words text-[13px] text-foreground">
                   {values[key] || (
-                    <span className="text-muted-foreground/70">Not selected yet</span>
+                    <span className="text-placeholder">Not selected yet</span>
                   )}
                 </dd>
               </div>
