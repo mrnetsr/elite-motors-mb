@@ -46,6 +46,7 @@ function TipPage() {
             <h1 className="mt-5 font-heading text-[clamp(1.8rem,3.2vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
               {tip.title}
             </h1>
+            <span className="title-rule" aria-hidden="true" />
             <p className="mt-5 text-[15.5px] leading-relaxed text-muted-foreground">{tip.intro}</p>
 
             <div className="mt-8 hairline" />
@@ -56,6 +57,7 @@ function TipPage() {
                   <h2 className="font-heading text-lg font-semibold tracking-tight text-foreground">
                     {section.heading}
                   </h2>
+                  <span className="title-rule-sm" aria-hidden="true" />
                   <p className="mt-2.5 text-[14.5px] leading-relaxed text-muted-foreground">
                     {section.body}
                   </p>
