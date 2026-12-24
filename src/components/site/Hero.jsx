@@ -7,14 +7,6 @@ const HERO_IMAGE =
 export default function Hero() {
   return (
     <section aria-label="Elite Motors Mercedes-Benz service" className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(70% 90% at 18% 20%, rgba(37,99,235,0.10) 0%, rgba(37,99,235,0.03) 42%, rgba(255,255,255,0) 72%)",
-        }}
-      />
       <div className="elite-container relative py-12 lg:py-20">
         <div className="grid items-stretch gap-10 lg:grid-cols-[1fr_0.82fr] lg:gap-14">
           {/* copy */}
@@ -29,6 +21,7 @@ export default function Hero() {
                 The Dealer Alternative for Mercedes-Benz in South Orange County
                 <span className="text-primary"> — Without the Dealer Pricing.</span>
               </h1>
+              <span className="title-rule" aria-hidden="true" />
             </div>
 
             <div className="flex flex-col items-start gap-7">
@@ -41,7 +34,7 @@ export default function Hero() {
               <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
                 <a
                   href="#start-request"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full border border-primary-foreground/30 bg-primary px-7 py-4 text-[13px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-primary"
                 >
                   Book Service Appointment
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -50,7 +43,11 @@ export default function Hero() {
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-medium text-foreground">
                 <span className="inline-flex items-center gap-1.5">
-                  <Star className="h-4 w-4 fill-primary text-primary" aria-hidden="true" />
+                  <Star
+                    className="h-4 w-4 fill-gold stroke-foreground"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
                   <span className="font-medium text-foreground">5.0</span> from 46 Google reviews
                 </span>
                 <span aria-hidden="true" className="hidden h-4 w-px bg-border sm:block" />
