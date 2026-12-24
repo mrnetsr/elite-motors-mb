@@ -15,6 +15,7 @@ export default function CtaBand({
           <h2 className="mt-4 font-heading text-[clamp(1.7rem,2.9vw,2.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-background">
             {title}
           </h2>
+          <span className="title-rule" aria-hidden="true" />
           <p className="mt-4 text-sm leading-relaxed text-background/70">{body}</p>
         </div>
 
@@ -22,7 +23,7 @@ export default function CtaBand({
           <Link
             to="/"
             hash="start-request"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-background px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-background/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-primary-foreground/30 bg-primary px-6 py-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Book Appointment
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
