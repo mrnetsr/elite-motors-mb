@@ -1,7 +1,11 @@
 import { z } from "zod";
 
 const DEFAULT_FROM_EMAIL = "service@mail.elitemotorsmb.com";
-const DEFAULT_SHOP_EMAIL = "admin@orchidsconsulting.com";
+const DEFAULT_SHOP_EMAILS = [
+  "admin@orchidsconsulting.com",
+  "elitemotorsmb@dslextreme.com",
+  "shaneobst@yahoo.com",
+];
 
 export const requestSchema = z.object({
   customer_name: z.string().trim().min(1).max(120),
@@ -47,7 +51,7 @@ async function sendResendEmail({ apiKey, from, to, subject, html, replyTo }) {
 
   if (!res.ok) {
     const errText = await res.text().catch(() => "");
-    console.error(`Resend error (${res.status}) sending to ${to}:`, errText);
+    console.error(`Resend error (${res.status}) sending to ${Array.isArray(to) ? to.join(", ") : to}:`, errText);
     return { success: false, error: errText };
   }
 
@@ -58,8 +62,12 @@ export async function createServiceRequest(env, data) {
   const apiKey = env?.RESEND_API_KEY || globalThis.process?.env?.RESEND_API_KEY;
   const fromEmail =
     env?.FROM_EMAIL || globalThis.process?.env?.FROM_EMAIL || DEFAULT_FROM_EMAIL;
-  const shopEmail =
-    env?.TO_EMAIL || globalThis.process?.env?.TO_EMAIL || DEFAULT_SHOP_EMAIL;
+  const shopEmailSetting = env?.TO_EMAIL || globalThis.process?.env?.TO_EMAIL || "";
+  const extraShopEmails = shopEmailSetting
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  const shopEmails = [...new Set([...DEFAULT_SHOP_EMAILS, ...extraShopEmails])];
 
   if (!apiKey) {
     console.error("Missing RESEND_API_KEY environment variable.");
@@ -108,7 +116,7 @@ export async function createServiceRequest(env, data) {
     sendResendEmail({
       apiKey,
       from: fromEmail,
-      to: shopEmail,
+      to: shopEmails,
       subject: `New Service Request: ${data.model} — ${data.service}`,
       html: shopHtml,
       replyTo: data.email,
