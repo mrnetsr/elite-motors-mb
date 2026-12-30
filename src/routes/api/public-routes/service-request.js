@@ -4,9 +4,20 @@ export const Route = createFileRoute("/api/public-routes/service-request")({
   server: {
     handlers: {
       POST: async ({ request, context }) => {
-        const { createServiceRequest, requestSchema } = await import(
+        const { createServiceRequest, isRateLimited, requestSchema } = await import(
           "@/lib/service-request.server"
         );
+
+        const ip =
+          request.headers.get("cf-connecting-ip") ||
+          request.headers.get("x-forwarded-for") ||
+          "unknown";
+        if (isRateLimited(ip)) {
+          return Response.json(
+            { error: "Too many requests. Please call us at (949) 768-7058." },
+            { status: 429 }
+          );
+        }
 
         let body;
         try {
